@@ -1,0 +1,49 @@
+# Macro Terminal
+
+Macro Terminal is an open-source U.S. macroeconomic research platform under development. Phases 1 and 2 provide a Python schedule ingestion pipeline, SQLite event storage, an interactive React calendar, a subscribable iCalendar feed, and a GitHub Pages deployment workflow.
+
+## Run locally
+
+From the repository root with Python 3.12+ and Node.js 24:
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest -q
+python -m macro_terminal --strict
+npm ci --prefix frontend
+npm run dev --prefix frontend
+```
+
+On Windows, activate with `.venv\Scripts\Activate.ps1`. Use the URL Vite prints. The checked-in snapshot can also be used offline after dependencies have been installed. Run `npm run build --prefix frontend` to produce the static site in `frontend/dist`.
+
+## Calendar coverage
+
+| Indicator | Schedule source |
+| --- | --- |
+| Nonfarm Payrolls | [BLS Employment Situation](https://www.bls.gov/schedule/news_release/empsit.htm) |
+| CPI | [BLS CPI](https://www.bls.gov/schedule/news_release/cpi.htm) |
+| GDP | [BEA release schedule](https://www.bea.gov/news/schedule) |
+| PCE inflation | [BEA Personal Income and Outlays](https://www.bea.gov/news/schedule) |
+| FOMC decisions | [Federal Reserve meeting calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) and monthly calendars |
+
+Use Month, Week, or Day to navigate upcoming and historical releases. The date grid and upcoming list open release details with publisher links. Subscribe using the URL copied by the calendar UI. Your calendar application controls its refresh interval.
+
+## Deploy to GitHub Pages
+
+1. Create an empty GitHub repository named `macro-terminal`, push this project's `main` branch, and use `main` as the repository's default branch.
+2. In **Settings → Pages**, set the source to **GitHub Actions**. Ensure Actions can run and its calendar workflow can write the snapshot to the default branch. Branch protections that disallow bot commits will block this workflow.
+3. In **Actions**, run **Refresh and deploy calendar**. The Pages link appears in that run's deployment job. Scheduled runs refresh every six hours, subject to GitHub Actions timing and availability. A push and manual dispatch use the same pipeline.
+4. Check the publication by opening the Pages URL and downloading the ICS file. Verify the prior successful sync timestamps and source warnings before treating the calendar as current.
+
+The Phase 1–2 workflow needs no API keys. It uses the Actions-issued repository token to persist the calendar snapshot and the standard Pages deployment permissions. Branch protection and organization policies can override the workflow permissions. Vite uses relative asset URLs so the build can run under a GitHub Pages repository subpath.
+
+## Configure and maintain
+
+- Add an indicator to `config/indicators.yaml` with its source, title matcher, category, country, impact rating, units, and public source URL. Add an adapter in `macro_terminal/sources.py` for a new source format.
+- Run `python -m macro_terminal --strict` to surface any failed source as a nonzero exit. By default, partial successes still export a snapshot and retain cached data for failed sources. The UI shows failures and flags source snapshots older than 30 hours.
+- Use `--database` and `--output` for isolated runs. The working database lives in `data/calendar.sqlite`. A fresh database can restore event identities and per-source timestamps from `frontend/public/calendar/events.json`.
+- Official schedules change. Inspect unusual source changes before editing the configuration and consult [the implementation plan](docs/implementation.md) for source limitations and later phases.
+
+Calendar data is for informational use.

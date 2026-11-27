@@ -1,0 +1,9 @@
+bls:
+  agency: Bureau of Labor Statistics
+  feed: https://www.bls.gov/schedule/news_release/bls.ics
+bea:
+  agency: Bureau of Economic Analysis
+  feed: https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics
+fed:
+  agency: Federal Reserve
+  feed: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm

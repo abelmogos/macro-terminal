@@ -1,0 +1,45 @@
+- id: payrolls
+  name: Nonfarm Payrolls
+  source: bls
+  pattern: '^Employment Situation$'
+  category: Labour market
+  country: US
+  impact: high
+  units: Thousands of jobs
+  url: https://www.bls.gov/schedule/news_release/empsit.htm
+- id: cpi
+  name: Consumer Price Index
+  source: bls
+  pattern: '^Consumer Price Index$'
+  category: Inflation
+  country: US
+  impact: high
+  units: Percent change
+  url: https://www.bls.gov/schedule/news_release/cpi.htm
+- id: gdp
+  name: Gross Domestic Product
+  source: bea
+  pattern: '^(Gross Domestic Product,|GDP \()'
+  category: Economic growth
+  country: US
+  impact: high
+  units: Annualized percent change in real GDP
+  url: https://www.bea.gov/data/gdp/gross-domestic-product
+- id: pce
+  name: PCE Price Index
+  source: bea
+  pattern: '^Personal Income and Outlays,'
+  category: Inflation
+  country: US
+  impact: high
+  units: Percent change
+  url: https://www.bea.gov/data/personal-consumption-expenditures-price-index
+- id: fomc
+  name: FOMC Decision
+  source: fed
+  pattern: '^FOMC Decision$'
+  category: Monetary policy
+  country: US
+  impact: high
+  units: Percent target range
+  url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm

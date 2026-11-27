@@ -1,0 +1,215 @@
+import { useEffect, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import FullCalendar from '@fullcalendar/react';
+import dayGridPlugin from '@fullcalendar/daygrid';
+import listPlugin from '@fullcalendar/list';
+import luxonPlugin from '@fullcalendar/luxon3';
+import { DateTime } from 'luxon';
+import { countdown, releaseStatus, releaseTime } from './calendar';
+import type { Release, Snapshot } from './calendar';
+import './style.css';
+
+const base = import.meta.env.BASE_URL;
+const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+const agencyNames: Record<string, string> = {
+  bls: 'BLS', bea: 'BEA', fed: 'Federal Reserve',
+};
+const official = [
+  ['Bureau of Labor Statistics', 'https://www.bls.gov/schedule/'],
+  ['Bureau of Economic Analysis', 'https://www.bea.gov/news/schedule'],
+  ['Federal Reserve', 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'],
+];
+
+function Details({ row, zone, now, close }: { row: Release; zone: string; now: number; close: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => { dialog.current?.showModal(); }, []);
+  const values = [
+    ['Actual', row.actual], ['Consensus', row.consensus], ['Previous', row.previous],
+    ['Revised', row.revised], ['Surprise', row.surprise],
+  ];
+  return <dialog ref={dialog} onClose={close} aria-labelledby="release-title">
+    <div className="detail-top"><span className="eyebrow">{row.agency}</span>
+      <form method="dialog"><button type="submit" aria-label="Close release details">Close</button></form>
+    </div>
+    <h2 id="release-title">{row.name}</h2>
+    {row.title !== row.name && <p>{row.title}</p>}
+    <dl className="details-grid">
+      <div><dt>Release date</dt><dd>{releaseTime(row, zone, 'ccc, LLL d, yyyy')}{row.scheduled_at ? ' · ' + releaseTime(row, zone, 'h:mm a ZZZZ') : ' · Time unavailable'}</dd></div>
+      <div><dt>Reporting period</dt><dd>{row.period ?? 'Unavailable'}</dd></div>
+      <div><dt>Publication status</dt><dd className="capitalize">{releaseStatus(row, now)}</dd></div>
+      <div><dt>Market impact</dt><dd className="capitalize">{row.impact}</dd></div>
+      <div><dt>Country</dt><dd>{row.country}</dd></div>
+      <div><dt>Units</dt><dd>{row.units}</dd></div>
+    </dl>
+    <dl className="figures">{values.map(([label, value]) =>
+      <div key={label}><dt>{label}</dt><dd>{value ?? 'Unavailable'}</dd></div>)}</dl>
+    <div className="detail-links"><a href={row.source_url}>Official source</a>
+      {row.report_url && <a href={row.report_url}>Research report</a>}</div>
+  </dialog>;
+}
+
+function Methodology() {
+  return <section className="method card">
+    <h1>Methodology</h1>
+    <h2>Official release schedules</h2>
+    <p>The calendar combines the BLS and BEA subscription feeds with the Federal Reserve’s meeting and monthly calendars.</p>
+    <ul>{official.map(([name, url]) => <li key={url}><a href={url}>{name}</a></li>)}</ul>
+    <h2>Release dates and times</h2>
+    <p>Timed releases convert from the publisher’s schedule to your selected time zone. Date-only entries use the publisher’s date and display no countdown. Reporting periods appear where the schedule identifies them.</p>
+    <h2>Publication status</h2>
+    <p>“Awaiting release” means the scheduled time has passed. This calendar does not verify that data has been published. “Postponed” means a future listing was withdrawn or marked cancelled by the source. Check the official source for confirmation.</p>
+    <h2>Market impact and figures</h2>
+    <p>Impact ratings are editorial classifications from the indicator configuration. Actuals, forecasts, revisions and surprises display as unavailable until a validated release feed supplies them.</p>
+  </section>;
+}
+
+function App() {
+  const [snapshot, setSnapshot] = useState<Snapshot>();
+  const [error, setError] = useState(false);
+  const [page, setPage] = useState(location.hash === '#methodology' ? 'methodology' : 'calendar');
+  const [zone, setZone] = useState('America/New_York');
+  const [query, setQuery] = useState('');
+  const [country, setCountry] = useState('');
+  const [category, setCategory] = useState('');
+  const [impact, setImpact] = useState('');
+  const [view, setView] = useState('dayGridMonth');
+  const [rangeTitle, setRangeTitle] = useState('');
+  const [selected, setSelected] = useState<Release>();
+  const [now, setNow] = useState(Date.now);
+  const [theme, setTheme] = useState(() => localStorage.getItem('macro-theme') === 'light' ? 'light' : 'dark');
+  const [copyStatus, setCopyStatus] = useState('');
+  const calendar = useRef<FullCalendar>(null);
+  const feedUrl = new URL(base + 'calendar/macro-terminal.ics', location.href).href;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(base + 'calendar/events.json', { signal: controller.signal })
+      .then(response => { if (!response.ok) throw Error('Calendar unavailable'); return response.json(); })
+      .then(data => {
+        if (data.schema_version !== 1 || !Array.isArray(data.events)) throw Error('Calendar unavailable');
+        setSnapshot(data);
+      }).catch(() => { if (!controller.signal.aborted) setError(true); });
+    const timer = window.setInterval(() => setNow(Date.now()), 15_000);
+    const hashChange = () => setPage(location.hash === '#methodology' ? 'methodology' : 'calendar');
+    window.addEventListener('hashchange', hashChange);
+    return () => { controller.abort(); clearInterval(timer); window.removeEventListener('hashchange', hashChange); };
+  }, []);
+
+  useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('macro-theme', theme); }, [theme]);
+
+  const rows = snapshot?.events ?? [];
+  const categories = [...new Set(rows.map(row => row.category))].sort();
+  const countries = [...new Set(rows.map(row => row.country))].sort();
+  const needle = query.trim().toLowerCase();
+  const filtered = rows.filter(row =>
+    (!country || row.country === country) && (!category || row.category === category) &&
+    (!impact || row.impact === impact) &&
+    [row.name, row.title, row.agency, row.period, row.category, row.country].join(' ').toLowerCase().includes(needle));
+  const upcoming = filtered.filter(row => row.status === 'scheduled' && (
+    row.scheduled_at ? Date.parse(row.scheduled_at) > now
+      : row.source_date >= DateTime.fromMillis(now, { zone: 'America/New_York' }).toISODate()!
+  )).slice(0, 6);
+  const stale = snapshot && (!Object.keys(snapshot.sources).length ||
+    Object.values(snapshot.sources).some(stamp => now - Date.parse(stamp) > 30 * 3600_000));
+
+  async function copyFeed() {
+    try {
+      await navigator.clipboard.writeText(feedUrl);
+      setCopyStatus('Subscription URL copied.');
+    } catch {
+      setCopyStatus('Copy the subscription URL below.');
+    }
+  }
+
+  return <>
+    <header className="shell-header">
+      <div className="header-inner">
+        <a className="brand" href="#calendar"><span className="brand-icon" aria-hidden="true"><i/><i/><i/><i/></span>Macro<span> Terminal</span></a>
+        <nav aria-label="Main navigation">
+          <a href="#calendar" aria-current={page === 'calendar' ? 'page' : undefined}>Calendar</a>
+          <a href="#methodology" aria-current={page === 'methodology' ? 'page' : undefined}>Methodology</a>
+        </nav>
+        <button className="theme" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
+      </div>
+    </header>
+    <main>
+      {page === 'methodology' ? <Methodology/> : <>
+        <div className="title-row">
+          <div><h1>Economic Calendar</h1><p>Track scheduled U.S. economic releases and Federal Reserve decisions.</p></div>
+          <div className="feed-actions">
+            <a className="button" href={feedUrl} download>Download ICS</a>
+            <button onClick={copyFeed}>Copy subscription URL</button>
+          </div>
+        </div>
+        {copyStatus && <div className="notice" role="status">{copyStatus} <a href={feedUrl}>{feedUrl}</a></div>}
+        {error && <p className="notice" role="alert">The calendar feed could not be loaded. Reload to try again.</p>}
+        {(stale || !!snapshot?.errors.length) && <p className="notice" role="status">
+          {snapshot?.errors.length ? `Last refresh failed for ${snapshot.errors.map(id => agencyNames[id] ?? id).join(', ')}. ` : ''}
+          {stale ? 'One or more schedules may be stale. ' : ''}Check the official sources for the latest dates.
+        </p>}
+        <section className="filters card" aria-label="Calendar filters">
+          <label className="search">Search releases<input type="search" placeholder="Indicator, agency or reporting period" value={query} onChange={event => setQuery(event.target.value)}/></label>
+          <label>Country<select value={country} onChange={event => setCountry(event.target.value)}><option value="">All countries</option>{countries.map(value => <option key={value}>{value}</option>)}</select></label>
+          <label>Category<select value={category} onChange={event => setCategory(event.target.value)}><option value="">All categories</option>{categories.map(value => <option key={value}>{value}</option>)}</select></label>
+          <label>Market impact<select value={impact} onChange={event => setImpact(event.target.value)}><option value="">All levels</option>{['High', 'Medium', 'Low'].map(value => <option value={value.toLowerCase()} key={value}>{value}</option>)}</select></label>
+          <label>Time zone<select value={zone} onChange={event => setZone(event.target.value)}><option value="America/New_York">Eastern Time</option><option value="America/Chicago">Central Time</option><option value={localZone === 'America/New_York' || localZone === 'America/Chicago' ? 'local' : localZone}>Local time</option></select></label>
+        </section>
+        <div className="workspace">
+          <section className="calendar card" aria-label="Release calendar">
+            <div className="calendar-toolbar">
+              <div className="date-control">
+                <button aria-label="Previous date range" onClick={() => calendar.current?.getApi().prev()}>‹</button>
+                <button aria-label="Next date range" onClick={() => calendar.current?.getApi().next()}>›</button>
+                <button onClick={() => calendar.current?.getApi().today()}>Today</button>
+              </div>
+              <h2 aria-live="polite">{rangeTitle}</h2>
+              <div className="view-control" aria-label="Calendar view">
+                {Object.entries({ dayGridMonth: 'Month', listWeek: 'Week', listDay: 'Day' }).map(([key, label]) =>
+                  <button key={key} aria-pressed={view === key} onClick={() => { calendar.current?.getApi().changeView(key); setView(key); }}>{label}</button>)}
+              </div>
+            </div>
+            <FullCalendar ref={calendar} plugins={[dayGridPlugin, listPlugin, luxonPlugin]}
+              initialView={view} headerToolbar={false} timeZone={zone} firstDay={1} fixedWeekCount={false}
+              height="auto" dayMaxEvents={3} noEventsText={snapshot ? 'No releases in this period' : 'Schedule unavailable'}
+              datesSet={info => setRangeTitle(info.view.title)}
+              eventTimeFormat={{ hour: 'numeric', minute: '2-digit', meridiem: 'short' }}
+              events={filtered.map(row => ({
+                id: row.id, title: row.name, start: row.scheduled_at ?? row.source_date,
+                allDay: !row.scheduled_at, className: ['release-event', row.indicator, row.status],
+                interactive: true, extendedProps: { row },
+              }))}
+              eventClick={info => setSelected(info.event.extendedProps.row)}
+            />
+            <div className="calendar-footer">
+              <span>{snapshot ? `${filtered.length} matching releases across all dates` : error ? 'Calendar unavailable' : 'Loading official schedules…'}</span>
+              <span>U.S. economic releases</span>
+            </div>
+          </section>
+          <aside className="upcoming card">
+            <div className="upcoming-header"><h2>Upcoming releases</h2></div>
+            {upcoming.length ? <ol>{upcoming.map(row => <li key={row.id}>
+              <button className="upcoming-row" onClick={() => setSelected(row)}>
+                <span className="date-tile"><small>{releaseTime(row, zone === 'local' ? localZone : zone, 'LLL')}</small><strong>{releaseTime(row, zone === 'local' ? localZone : zone, 'dd')}</strong></span>
+                <span className="release-text"><strong>{row.name}</strong><small>{agencyNames[row.source] ?? row.agency} · {row.scheduled_at ? releaseTime(row, zone === 'local' ? localZone : zone, 'h:mm a ZZZZ') : 'Time unavailable'}</small></span>
+                {row.scheduled_at && <span className="countdown">{countdown(row.scheduled_at, now)}</span>}
+              </button>
+            </li>)}</ol> : <p className="empty">{snapshot ? 'No upcoming releases match these filters.' : 'Awaiting calendar feed.'}</p>}
+            <div className="source-note">
+              <h3>Schedule sources</h3>
+              {official.map(([name, url]) => <a key={url} href={url}>{name}</a>)}
+              {snapshot && <details className="sync-times">
+                <summary>Last successful source syncs</summary>
+                {Object.entries(snapshot.sources).map(([id, stamp]) =>
+                  <small key={id}>{agencyNames[id] ?? id} · {DateTime.fromISO(stamp).setZone(zone).toFormat('LLL d, yyyy · h:mm a ZZZZ')}</small>)}
+              </details>}
+            </div>
+          </aside>
+        </div>
+      </>}
+      <footer>Macro Terminal <span>·</span> Economic research tools</footer>
+    </main>
+    {selected && <Details row={selected} zone={zone === 'local' ? localZone : zone} now={now} close={() => setSelected(undefined)}/>}
+  </>;
+}
+
+createRoot(document.getElementById('root')!).render(<App/>);
