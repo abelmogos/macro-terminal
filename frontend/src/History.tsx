@@ -305,8 +305,8 @@ function ReleaseTable({ series }: { series: HistorySeries }) {
   </section>;
 }
 
-export default function History({ data }: { data: HistorySnapshot }) {
-  const [seriesId, setSeriesId] = useState('');
+export default function History({ data, initialSeriesId = '' }: { data: HistorySnapshot; initialSeriesId?: string }) {
+  const [seriesId, setSeriesId] = useState(initialSeriesId);
   const series = data.series.find(row => row.id === seriesId) ?? data.series[0];
   const groups = [...new Set(data.series.map(row => row.name))];
   const points = series ? latestVintages(series.points) : [];

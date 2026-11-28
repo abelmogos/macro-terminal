@@ -38,6 +38,14 @@ The collector skips future and postponed entries. It validates the bulletin date
 
 To supply manually attributed consensus, pass `--forecasts PATH` or create `config/forecasts.json` when its contents can be shared with the project. The JSON is an array of objects with `event_id`, `series_id`, `consensus` (number in the series' exact units), `source_url`, and `as_of` (ISO timestamp with an explicit offset, earlier than the scheduled release time). The CSV gives exact IDs. A forecast is ignored for periods still awaiting figures and validated against a scalar series once figures exist. Use `--history-only` to regenerate the files with no network requests.
 
+## Research briefs
+
+The Phase 5 command reads `events.json` and builds one deterministic brief per verified release. It uses official figures and strictly earlier publication dates for historical context. Multiple GDP estimates remain separate reports. Tables distinguish prior-period revisions, sourced consensus and calculated surprises. The history link opens the interactive archive. Observed market reactions remain unavailable until verified market prices are integrated. Policy implications and scenarios are conditional.
+
+A second validation step requires an exact match to the bulletin date, period, metrics and official citation. Any consensus and surprise must match a pre-release forecast and its provenance. Markdown filenames contain a content hash. Generating a new version leaves earlier Markdown files intact. JSON and Markdown are static artifacts and can be viewed with no credential.
+
+Optional AI providers receive the structured report evidence and fixed candidate commentary. Only a strict, short list of approved IDs is accepted. Numerical fields or free-form model text cannot alter a brief. The generator prints pending selections for review and writes them outside the public folder. Explicit approval attaches a selection to the exact generated report version. If the evidence changes, approval must be repeated. Live provider access requires user credentials.
+
 ## Credentials and provider decisions
 
-Phases 1–4 use public official schedules and bulletins and require no source credentials. Later phases should assess BLS and BEA API registration, FRED/ALFRED API access, market redistribution terms, and licensed forecast coverage. Consensus is optional. An AI API key will be optional once deterministic research is available.
+Deterministic Phases 1–5 use public official schedules and bulletins and require no source credentials. Later phases should assess BLS and BEA API registration, FRED/ALFRED API access, market redistribution terms, and licensed forecast coverage. Consensus is optional. AI API keys are optional and used only for explicit commentary requests.

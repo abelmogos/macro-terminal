@@ -9,6 +9,8 @@ import { countdown, formatFigure, releaseStatus, releaseTime } from './calendar'
 import type { Release, Snapshot } from './calendar';
 import type { HistorySnapshot } from './historyTypes';
 import History from './History';
+import Research from './Research';
+import type { ResearchSnapshot } from './researchTypes';
 import './style.css';
 
 const base = import.meta.env.BASE_URL;
@@ -22,7 +24,9 @@ const official = [
   ['Federal Reserve', 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'],
 ];
 
-function Details({ row, zone, now, close }: { row: Release; zone: string; now: number; close: () => void }) {
+function Details({ row, zone, now, close, researchId }: {
+  row: Release; zone: string; now: number; close: () => void; researchId?: string;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => { dialog.current?.showModal(); }, []);
   const values = [
@@ -57,13 +61,15 @@ function Details({ row, zone, now, close }: { row: Release; zone: string; now: n
     <div className="detail-links">
       {row.release && <a href={row.release.url}>Official bulletin</a>}
       {row.source_url !== row.release?.url && <a href={row.source_url}>Official schedule or indicator</a>}
-      {row.report_url && <a href={row.report_url}>Research report</a>}</div>
+      {researchId ? <a href={`#research/${researchId}`} onClick={close}>Research report</a> :
+        row.report_url && <a href={row.report_url}>Research report</a>}</div>
   </dialog>;
 }
 
-function currentPage() {
-  if (location.hash === '#methodology') return 'methodology';
-  if (location.hash === '#history') return 'history';
+function currentPage(hash: string) {
+  if (hash === '#methodology') return 'methodology';
+  if (hash === '#history' || hash.startsWith('#history/')) return 'history';
+  if (hash === '#research' || hash.startsWith('#research/')) return 'research';
   return 'calendar';
 }
 
@@ -88,7 +94,13 @@ function Methodology() {
 function App() {
   const [snapshot, setSnapshot] = useState<Snapshot>();
   const [error, setError] = useState(false);
-  const [page, setPage] = useState(currentPage);
+  const [hash, setHash] = useState(() => location.hash);
+  const page = currentPage(hash);
+  const historySeriesId = hash.startsWith('#history/') ? hash.slice('#history/'.length) : undefined;
+  const researchId = hash.startsWith('#research/') ? hash.slice('#research/'.length) : undefined;
+  const [research, setResearch] = useState<ResearchSnapshot>();
+  const [researchError, setResearchError] = useState(false);
+  const [researchLinks, setResearchLinks] = useState<Record<string, string>>({});
   const [history, setHistory] = useState<HistorySnapshot>();
   const [historyError, setHistoryError] = useState(false);
   const [zone, setZone] = useState('America/New_York');
@@ -113,8 +125,12 @@ function App() {
         if (data.schema_version !== 1 || !Array.isArray(data.events)) throw Error('Calendar unavailable');
         setSnapshot(data);
       }).catch(() => { if (!controller.signal.aborted) setError(true); });
+    fetch(base + 'calendar/research/index.json', { signal: controller.signal })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => { if (data?.schema_version === 1 && data.links) setResearchLinks(data.links); })
+      .catch(() => { /* The calendar remains available without the optional research index. */ });
     const timer = window.setInterval(() => setNow(Date.now()), 15_000);
-    const hashChange = () => setPage(currentPage());
+    const hashChange = () => setHash(location.hash);
     window.addEventListener('hashchange', hashChange);
     return () => { controller.abort(); clearInterval(timer); window.removeEventListener('hashchange', hashChange); };
   }, []);
@@ -133,6 +149,19 @@ function App() {
       }).catch(() => { if (!controller.signal.aborted) setHistoryError(true); });
     return () => controller.abort();
   }, [page, history]);
+
+  useEffect(() => {
+    if (page !== 'research' || research) return;
+    const controller = new AbortController();
+    setResearchError(false);
+    fetch(base + 'calendar/research/reports.json', { signal: controller.signal })
+      .then(response => { if (!response.ok) throw Error('Research unavailable'); return response.json(); })
+      .then(data => {
+        if (data.schema_version !== 1 || !Array.isArray(data.reports)) throw Error('Research unavailable');
+        setResearch(data);
+      }).catch(() => { if (!controller.signal.aborted) setResearchError(true); });
+    return () => controller.abort();
+  }, [page, research]);
 
   const rows = snapshot?.events ?? [];
   const latestByIndicator = new Map<string, Release>();
@@ -174,14 +203,20 @@ function App() {
         <nav aria-label="Main navigation">
           <a href="#calendar" aria-current={page === 'calendar' ? 'page' : undefined}>Calendar</a>
           <a href="#history" aria-current={page === 'history' ? 'page' : undefined}>History</a>
+          <a href="#research" aria-current={page === 'research' ? 'page' : undefined}>Research</a>
           <a href="#methodology" aria-current={page === 'methodology' ? 'page' : undefined}>Methodology</a>
         </nav>
         <button className="theme" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
       </div>
     </header>
     <main>
-      {page === 'methodology' ? <Methodology/> : page === 'history' ?
-        history ? <History data={history}/> :
+      {page === 'methodology' ? <Methodology/> : page === 'research' ?
+        research ? <Research data={research} resolvedId={researchId}/> :
+          <section className="method card"><h1>Research</h1>
+            <p role={researchError ? 'alert' : 'status'}>{researchError ?
+              'Research briefs could not be loaded. Reload to try again.' : 'Loading research briefs…'}</p>
+          </section> : page === 'history' ?
+        history ? <History key={historySeriesId} data={history} initialSeriesId={historySeriesId}/> :
           <section className="method card"><h1>Historical analysis</h1>
             <p role={historyError ? 'alert' : 'status'}>{historyError ?
               'The historical data could not be loaded. Reload to try again.' : 'Loading historical data…'}</p>
@@ -277,7 +312,7 @@ function App() {
       </>}
       <footer>Macro Terminal <span>·</span> Economic research tools</footer>
     </main>
-    {selected && <Details row={selected} zone={zone === 'local' ? localZone : zone} now={now} close={() => setSelected(undefined)}/>}
+    {selected && <Details row={selected} zone={zone === 'local' ? localZone : zone} now={now} close={() => setSelected(undefined)} researchId={researchLinks[selected.id]}/>}
   </>;
 }
 

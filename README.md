@@ -1,6 +1,6 @@
 # Macro Terminal
 
-Macro Terminal is an open-source U.S. macroeconomic research platform under development. Phases 1–4 provide a Python pipeline for official schedules and release figures, SQLite storage, an interactive React calendar, historical charts, CSV and Parquet downloads, a subscribable iCalendar feed, and a GitHub Pages deployment workflow.
+Macro Terminal is an open-source U.S. macroeconomic research platform under development. Phases 1–5 provide a Python pipeline for official schedules and release figures, SQLite storage, an interactive React calendar, historical charts, source-cited research briefs, CSV and Parquet downloads, a subscribable iCalendar feed, and a GitHub Pages deployment workflow.
 
 ## Open the calendar on a Mac
 
@@ -12,7 +12,7 @@ Macro Terminal is an open-source U.S. macroeconomic research platform under deve
    npm ci --prefix frontend && npm run dev --prefix frontend
    ```
 
-4. Leave Terminal open and open the URL beside **Local** in Safari or Chrome. It is usually `http://localhost:5173/`. Select a card under **Latest published figures** for its official bulletin, or click **History** for charts, revisions, and CSV or Parquet downloads.
+4. Leave Terminal open and open the URL beside **Local** in Safari or Chrome. It is usually `http://localhost:5173/`. Select a card under **Latest published figures** for its official bulletin, click **History** for charts and data downloads, or click **Research** to browse and download briefs.
 
 The included snapshot works with no API key or Python setup. Use the developer setup below to retrieve newer releases.
 
@@ -31,6 +31,25 @@ npm run dev --prefix frontend
 ```
 
 On Windows, activate with `.venv\Scripts\Activate.ps1`. Use the URL Vite prints. The checked-in snapshot can also be used offline after dependencies have been installed. Run `npm run build --prefix frontend` to produce the static site in `frontend/dist`.
+
+## Generate research briefs
+
+After the developer setup, run:
+
+```sh
+python -m macro_terminal.research
+```
+
+The generator reads the saved calendar snapshot and writes **Research** data and Markdown in `frontend/public/calendar/research`. It performs no network requests in deterministic mode and validates figures, dates and citations before export. The ZIP already contains this archive. Use the **Research** tab or the **Research report** link inside a covered release's calendar details.
+
+For optional AI-selected commentary, set `MACRO_RESEARCH_PROVIDER` to `openai` or `anthropic`, set `MACRO_RESEARCH_MODEL` to a model ID available to your account, and provide the corresponding `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` in your shell. `OPENAI_BASE_URL` optionally points to a compatible HTTPS provider. Choose an endpoint you trust with your credential and report input.
+
+```sh
+python -m macro_terminal.research --ai --limit 1
+python -m macro_terminal.research --approve DRAFT_ID
+```
+
+Run the approval separately after reading the proposed commentary printed in Terminal. Replace `DRAFT_ID` with the printed ID. Drafts and approvals are local in `data/research`. Missing credentials, invalid provider output or rejected approvals leave the deterministic briefs available. Phase 5 generates reports locally. Automatic publication is Phase 6.
 
 ## Calendar coverage
 
@@ -51,7 +70,7 @@ Use Month, Week, or Day to navigate upcoming and historical releases. The date g
 3. In **Actions**, run **Refresh and deploy calendar**. The Pages link appears in that run's deployment job. Scheduled runs refresh every six hours, subject to GitHub Actions timing and availability. A push and manual dispatch use the same pipeline.
 4. Check the publication by opening the Pages URL and downloading the ICS file. Verify the prior successful sync timestamps and source warnings before treating the calendar as current.
 
-The Phase 1–4 workflow needs no API keys. It uses the Actions-issued repository token to persist the calendar snapshot and the standard Pages deployment permissions. Branch protection and organization policies can override the workflow permissions. Vite uses relative asset URLs so the build can run under a GitHub Pages repository subpath.
+The calendar workflow needs no API keys. It uses the Actions-issued repository token to persist the calendar snapshot and the standard Pages deployment permissions. Branch protection and organization policies can override the workflow permissions. Vite uses relative asset URLs so the build can run under a GitHub Pages repository subpath.
 
 ## Configure and maintain
 
