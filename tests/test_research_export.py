@@ -84,6 +84,10 @@ def test_deterministic_report_is_stable_and_approval_creates_new_version(tmp_pat
     [reviewed] = json.loads(reports_json.read_bytes())["reports"]
     assert reviewed["ai"] == {"provider": "openai", "model": "test-model"}
     assert reviewed["version"] != base["version"]
+    assert reviewed["approval"]["selected"] == [option]
+    # A fresh scheduled runner can carry the reviewed version forward from public data.
+    export_reports([report], output, tmp_path / "unconfigured-runner")
+    assert json.loads(reports_json.read_bytes())["reports"] == [reviewed]
     assert document.exists()  # Keeping the original immutable makes old Markdown links work.
     assert reviewed["sections"][-1]["paragraphs"] == [report["ai_options"][option]]
     report["title"] += " updated"

@@ -1,4 +1,4 @@
-name: Refresh and deploy calendar
+name: Publish Macro Terminal
 
 on:
   push:
@@ -6,8 +6,21 @@ on:
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:
+    inputs:
+      release_days:
+        description: 'Lookback in days for missing releases (0–3650)'
+        type: number
+        default: 45
+      preview_only:
+        description: 'Validate without persisting or deploying'
+        type: boolean
+        default: false
 
 permissions: {}
+
+defaults:
+  run:
+    shell: bash
 
 concurrency:
   group: macro-terminal-pages
@@ -17,6 +30,7 @@ jobs:
   build:
     if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
@@ -34,25 +48,46 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: python -m pip install -r requirements.txt -r requirements-dev.txt
       - run: python -m pytest -q
-      - name: Synchronize official sources
-        # Failed sources retain their previous records in the restored snapshot.
-        # Even a total source outage can publish the failure notice with cached data.
-        continue-on-error: true
-        run: python -m macro_terminal
+      - name: Validate official releases and research
+        env:
+          REQUESTED_RELEASE_DAYS: ${{ inputs.release_days }}
+          PREVIEW_ONLY: ${{ inputs.preview_only }}
+          MACRO_RESEARCH_PROVIDER: 'off'
+        run: |
+          release_days="${REQUESTED_RELEASE_DAYS:-45}"
+          if ! [[ "$release_days" =~ ^[0-9]{1,4}$ ]] || (( 10#$release_days > 3650 )); then
+            printf '%s\n' 'release_days must be a whole number from 0 to 3650.' >&2
+            exit 1
+          fi
+          args=(--release-days "$release_days")
+          if [[ "$PREVIEW_ONLY" == true ]]; then
+            args+=(--check-only)
+          fi
+          python -m macro_terminal.publish "${args[@]}"
       - run: npm ci --prefix frontend
       - run: npm run build --prefix frontend
-      - name: Persist calendar snapshot
+      - name: Persist validated public files
+        if: ${{ !inputs.preview_only }}
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          git add frontend/public/calendar
+          remote_head=$(git ls-remote --exit-code origin "refs/heads/$DEFAULT_BRANCH" | cut -f1)
+          if [[ "$remote_head" != "$(git rev-parse HEAD)" ]]; then
+            printf '%s\n' 'The default branch changed during this build. Rerun to publish from its latest state.' >&2
+            exit 1
+          fi
+          git add --all -- frontend/public/calendar
           if git diff --cached --quiet; then exit 0; fi
-          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Refresh official economic calendar"
-          git push
+          git -c user.name='github-actions[bot]' -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Publish validated macroeconomic research"
+          git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"
       - uses: actions/upload-pages-artifact@v4
+        if: ${{ !inputs.preview_only }}
         with:
           path: frontend/dist
 
   deploy:
     needs: build
+    if: ${{ !inputs.preview_only }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

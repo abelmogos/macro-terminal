@@ -195,6 +195,10 @@ def render_markdown(report: dict) -> bytes:
 def export_reports(reports: list[dict], output: Path, state: Path):
     directory = output / "briefs"
     directory.mkdir(parents=True, exist_ok=True)
+    previous_path = output / "reports.json"
+    previous = {
+        row["id"]: row for row in json.loads(previous_path.read_bytes())["reports"]
+    } if previous_path.is_file() else {}
     dataset = []
     by_source = {report["source_url"]: report for report in reports}
     for report in reports:
@@ -207,14 +211,17 @@ def export_reports(reports: list[dict], output: Path, state: Path):
         ]
         public["ai"] = None
         approved = state / "approved" / f"{report['id']}.json"
-        if approved.exists():
+        retained = previous.get(report["id"], {}).get("approval")
+        if approved.exists() or retained is not None:
             try:
-                draft = Draft.model_validate_json(approved.read_bytes())
+                draft = (Draft.model_validate_json(approved.read_bytes()) if approved.exists()
+                         else Draft.model_validate(retained))
                 verify_draft(draft, report)
             except (ValueError, AIError):
                 LOG.warning("Approval no longer matches report %s. Deterministic brief retained.", report["id"])
             else:
                 public["ai"] = {"provider": draft.provider, "model": draft.model}
+                public["approval"] = draft.model_dump()
                 public["sections"] = [
                     *public["sections"],
                     {"title": "Reviewed AI-assisted commentary",

@@ -1,6 +1,6 @@
 # Macro Terminal
 
-Macro Terminal is an open-source U.S. macroeconomic research platform under development. Phases 1–5 provide a Python pipeline for official schedules and release figures, SQLite storage, an interactive React calendar, historical charts, source-cited research briefs, CSV and Parquet downloads, a subscribable iCalendar feed, and a GitHub Pages deployment workflow.
+Macro Terminal is an open-source U.S. macroeconomic research platform under development. Phases 1–6 provide a Python pipeline for official schedules and release figures, SQLite storage, an interactive React calendar, historical charts, source-cited research briefs, CSV and Parquet downloads, a subscribable iCalendar feed, and a GitHub Pages deployment workflow.
 
 ## Open the calendar on a Mac
 
@@ -49,7 +49,7 @@ python -m macro_terminal.research --ai --limit 1
 python -m macro_terminal.research --approve DRAFT_ID
 ```
 
-Run the approval separately after reading the proposed commentary printed in Terminal. Replace `DRAFT_ID` with the printed ID. Drafts and approvals are local in `data/research`. Missing credentials, invalid provider output or rejected approvals leave the deterministic briefs available. Phase 5 generates reports locally. Automatic publication is Phase 6.
+Run the approval separately after reading the proposed commentary printed in Terminal. Replace `DRAFT_ID` with the printed ID. Drafts and approvals are local in `data/research`. Missing credentials, invalid provider output or rejected approvals leave the deterministic briefs available. The **Publish Macro Terminal** workflow regenerates the archive with deterministic reports and carries forward reviewed selections when their underlying evidence is unchanged.
 
 ## Calendar coverage
 
@@ -63,14 +63,25 @@ Run the approval separately after reading the proposed commentary printed in Ter
 
 Use Month, Week, or Day to navigate upcoming and historical releases. The date grid and upcoming list open release details with publisher links. Subscribe using the URL copied by the calendar UI. Your calendar application controls its refresh interval.
 
+## Prepare or check a publication locally
+
+With the developer dependencies installed, run:
+
+```sh
+python -m macro_terminal.publish --check-only
+python -m macro_terminal.publish
+```
+
+The first command checks a live staged build and leaves the current static bundle intact. The second installs the validated bundle in `frontend/public/calendar`. Use `--offline` to rebuild from the saved snapshot without requesting official sources. The command prints event, brief and observation counts. It makes no Git commits and does not publish to a remote.
+
 ## Deploy to GitHub Pages
 
-1. Create an empty GitHub repository named `macro-terminal`, push this project's `main` branch, and use `main` as the repository's default branch.
-2. In **Settings → Pages**, set the source to **GitHub Actions**. Ensure Actions can run and its calendar workflow can write the snapshot to the default branch. Branch protections that disallow bot commits will block this workflow.
-3. In **Actions**, run **Refresh and deploy calendar**. The Pages link appears in that run's deployment job. Scheduled runs refresh every six hours, subject to GitHub Actions timing and availability. A push and manual dispatch use the same pipeline.
-4. Check the publication by opening the Pages URL and downloading the ICS file. Verify the prior successful sync timestamps and source warnings before treating the calendar as current.
+1. Create an empty GitHub repository, push this project's `main` branch, and set `main` as the default branch.
+2. In **Settings → Pages**, set the source to **GitHub Actions**. Enable Actions and allow the publication workflow to write to the default branch. The repository's rules must allow the Actions bot to persist validated data.
+3. Open **Actions → Publish Macro Terminal → Run workflow**. Turn on **preview_only** for a staged validation without a commit or deployment. Set **release_days** to look back farther for missing bulletins.
+4. Run with **preview_only** off to persist and deploy the verified calendar, history and research. The site URL appears on the **deploy** job. Test a calendar report link and a Markdown download after the first deployment.
 
-The calendar workflow needs no API keys. It uses the Actions-issued repository token to persist the calendar snapshot and the standard Pages deployment permissions. Branch protection and organization policies can override the workflow permissions. Vite uses relative asset URLs so the build can run under a GitHub Pages repository subpath.
+Scheduled updates run every six hours, subject to Actions availability. The workflow uses the Actions-issued repository token and standard Pages deployment permissions. It runs without AI credentials. New or corrected research text receives a new content-addressed Markdown version. Earlier Markdown files stay available.
 
 ## Configure and maintain
 

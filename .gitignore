@@ -5,3 +5,6 @@ __pycache__/
 data/
 frontend/node_modules/
 frontend/dist/
+.*.publish.lock
+.*.publish-backup/
+.*.publish-stage-*/
