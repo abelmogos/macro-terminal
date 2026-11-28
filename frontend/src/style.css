@@ -132,3 +132,17 @@ dialog dt { font-size: .85rem; }
   .fc .fc-daygrid-event { display: block; padding: 1px 2px; margin-inline: 1px; overflow: hidden; }
   .fc .fc-daygrid-event .fc-event-time { display: none; }
 }
+
+.latest { margin-bottom: 16px; }
+.latest h2 { margin-bottom: 8px; font-size: 1.05rem; font-weight: 650; }
+.latest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 8px; }
+.latest-release { display: grid; align-content: start; gap: 3px; padding: 12px; text-align: left; }
+.latest-release strong { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.latest-release small, .metrics small { color: var(--muted); font-size: .8rem; }
+.metrics { overflow-x: auto; }
+.metrics table { width: 100%; border-collapse: collapse; text-align: left; font-size: .875rem; }
+.metrics th, .metrics td { padding: .55rem .45rem; border-bottom: 1px solid var(--edge); }
+.metrics th { font-weight: 650; }
+.metrics td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.metrics small { display: block; }
+.figures-missing { padding: 8px 0; }

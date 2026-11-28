@@ -5,7 +5,7 @@ import dayGridPlugin from '@fullcalendar/daygrid';
 import listPlugin from '@fullcalendar/list';
 import luxonPlugin from '@fullcalendar/luxon3';
 import { DateTime } from 'luxon';
-import { countdown, releaseStatus, releaseTime } from './calendar';
+import { countdown, formatFigure, releaseStatus, releaseTime } from './calendar';
 import type { Release, Snapshot } from './calendar';
 import './style.css';
 
@@ -24,9 +24,8 @@ function Details({ row, zone, now, close }: { row: Release; zone: string; now: n
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => { dialog.current?.showModal(); }, []);
   const values = [
-    ['Actual', row.actual], ['Consensus', row.consensus], ['Previous', row.previous],
-    ['Revised', row.revised], ['Surprise', row.surprise],
-  ];
+    ['Consensus', row.consensus], ['Surprise', row.surprise],
+  ] as const;
   return <dialog ref={dialog} onClose={close} aria-labelledby="release-title">
     <div className="detail-top"><span className="eyebrow">{row.agency}</span>
       <form method="dialog"><button type="submit" aria-label="Close release details">Close</button></form>
@@ -39,11 +38,23 @@ function Details({ row, zone, now, close }: { row: Release; zone: string; now: n
       <div><dt>Publication status</dt><dd className="capitalize">{releaseStatus(row, now)}</dd></div>
       <div><dt>Market impact</dt><dd className="capitalize">{row.impact}</dd></div>
       <div><dt>Country</dt><dd>{row.country}</dd></div>
-      <div><dt>Units</dt><dd>{row.units}</dd></div>
+
     </dl>
+    {row.release ? <div className="metrics">
+      <table aria-label="Published figures">
+        <thead><tr><th scope="col">Published figure</th><th scope="col">Actual</th><th scope="col">Previous</th><th scope="col">Revised</th></tr></thead>
+        <tbody>{row.release.metrics.map(metric => <tr key={`${metric.label}:${metric.units}`}>
+          <th scope="row">{metric.label}<small>{metric.units}</small></th>
+          {[metric.actual, metric.previous, metric.revised].map((value, index) =>
+            <td key={index}>{formatFigure(value, metric.units)}</td>)}
+        </tr>)}</tbody>
+      </table>
+    </div> : <p className="figures-missing">Published figures are unavailable for this event.</p>}
     <dl className="figures">{values.map(([label, value]) =>
-      <div key={label}><dt>{label}</dt><dd>{value ?? 'Unavailable'}</dd></div>)}</dl>
-    <div className="detail-links"><a href={row.source_url}>Official source</a>
+      <div key={label}><dt>{label}</dt><dd>{formatFigure(value, row.units)}</dd></div>)}</dl>
+    <div className="detail-links">
+      {row.release && <a href={row.release.url}>Official bulletin</a>}
+      {row.source_url !== row.release?.url && <a href={row.source_url}>Official schedule or indicator</a>}
       {row.report_url && <a href={row.report_url}>Research report</a>}</div>
   </dialog>;
 }
@@ -57,9 +68,9 @@ function Methodology() {
     <h2>Release dates and times</h2>
     <p>Timed releases convert from the publisher’s schedule to your selected time zone. Date-only entries use the publisher’s date and display no countdown. Reporting periods appear where the schedule identifies them.</p>
     <h2>Publication status</h2>
-    <p>“Awaiting release” means the scheduled time has passed. This calendar does not verify that data has been published. “Postponed” means a future listing was withdrawn or marked cancelled by the source. Check the official source for confirmation.</p>
+    <p>“Figures available” means the collector verified a matching official bulletin. “Awaiting release” means the scheduled time passed and the calendar has yet to confirm figures. “Postponed” flags a listing that the source removed or marked cancelled.</p>
     <h2>Market impact and figures</h2>
-    <p>Impact ratings are editorial classifications from the indicator configuration. Actuals, forecasts, revisions and surprises display as unavailable until a validated release feed supplies them.</p>
+    <p>Each figure comes from the linked bulletin and reflects what that bulletin reported for that release. Previous values use the comparison reported in the same bulletin. Revised values appear when the bulletin provides a comparable revision. Market consensus forecasts and surprises are currently unavailable. Market impact ratings come from the indicator configuration.</p>
   </section>;
 }
 
@@ -98,6 +109,15 @@ function App() {
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('macro-theme', theme); }, [theme]);
 
   const rows = snapshot?.events ?? [];
+  const latestByIndicator = new Map<string, Release>();
+  for (const row of rows) {
+    const previous = latestByIndicator.get(row.indicator)?.release;
+    if (row.release && (!previous || row.release.published_date > previous.published_date)) {
+      latestByIndicator.set(row.indicator, row);
+    }
+  }
+  const latest = [...latestByIndicator.values()].sort((left, right) =>
+    right.source_date.localeCompare(left.source_date));
   const categories = [...new Set(rows.map(row => row.category))].sort();
   const countries = [...new Set(rows.map(row => row.country))].sort();
   const needle = query.trim().toLowerCase();
@@ -147,6 +167,23 @@ function App() {
           {snapshot?.errors.length ? `Last refresh failed for ${snapshot.errors.map(id => agencyNames[id] ?? id).join(', ')}. ` : ''}
           {stale ? 'One or more schedules may be stale. ' : ''}Check the official sources for the latest dates.
         </p>}
+        {!!snapshot?.release_errors?.length && <p className="notice" role="status">
+          Figure collection was incomplete for {snapshot.release_errors.map(id => agencyNames[id] ?? id).join(', ')}. Previously confirmed figures are still available.
+        </p>}
+        {!!latest.length && <section className="latest" aria-labelledby="latest-heading">
+          <h2 id="latest-heading">Latest published figures</h2>
+          <div className="latest-grid">
+            {latest.map(row => {
+              const metric = row.release!.metrics[0];
+              return <button className="latest-release card" key={row.id} onClick={() => setSelected(row)} aria-label={`View ${row.name} figures, ${formatFigure(metric.actual, metric.units)}, ${metric.units}, ${row.release!.period}`}>
+                <span>{row.name}</span>
+                <strong>{formatFigure(metric.actual, metric.units)}</strong>
+                <small>{metric.label} · {metric.units}</small>
+                <small>{row.release!.period}</small>
+              </button>;
+            })}
+          </div>
+        </section>}
         <section className="filters card" aria-label="Calendar filters">
           <label className="search">Search releases<input type="search" placeholder="Indicator, agency or reporting period" value={query} onChange={event => setQuery(event.target.value)}/></label>
           <label>Country<select value={country} onChange={event => setCountry(event.target.value)}><option value="">All countries</option>{countries.map(value => <option key={value}>{value}</option>)}</select></label>

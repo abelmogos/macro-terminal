@@ -1,4 +1,4 @@
-"""Refresh official release calendars. Run from the repository root."""
+"""Refresh official release calendars and collect published figures. Run from the repository root."""
 
 import argparse
 import json
@@ -9,6 +9,7 @@ from pathlib import Path
 import requests
 import yaml
 
+from .collection import collect_releases
 from .models import Indicator, Source
 from .sources import EASTERN, PARSERS, bls_periods, enrich_fed_times, session
 from .store import Store
@@ -21,7 +22,11 @@ def main() -> int:
     parser.add_argument("--database", type=Path, default=Path("data/calendar.sqlite"))
     parser.add_argument("--output", type=Path, default=Path("frontend/public/calendar"))
     parser.add_argument("--strict", action="store_true", help="Exit nonzero if any official source fails.")
+    parser.add_argument("--release-days", type=int, default=45,
+                        help="Collect missing bulletins from this many days back. Zero refreshes schedules only.")
     args = parser.parse_args()
+    if not 0 <= args.release_days <= 3650:
+        parser.error("--release-days must be between 0 and 3650")
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     sources = {key: Source.model_validate(value) for key, value in
                yaml.safe_load(Path("config/sources.yaml").read_text()).items()}
@@ -66,8 +71,9 @@ def main() -> int:
             except Exception:
                 errors.append(key)
                 LOG.exception("Schedule sync failed for %s", key)
-        db.export(args.output, datetime.now(UTC), errors)
-    return int(len(errors) == len(sources) or (args.strict and bool(errors)))
+        release_errors = collect_releases(db, client, args.release_days)
+        db.export(args.output, datetime.now(UTC), errors, release_errors)
+    return int(len(errors) == len(sources) or (args.strict and bool(errors or release_errors)))
 
 
 if __name__ == "__main__":

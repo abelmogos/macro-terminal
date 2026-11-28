@@ -1,5 +1,14 @@
 import { DateTime } from 'luxon';
 
+export type Figure = number | [number, number];
+export type Metric = {
+  label: string;
+  units: string;
+  actual: Figure;
+  previous: Figure | null;
+  revised: Figure | null;
+};
+
 export type Release = {
   id: string;
   name: string;
@@ -22,6 +31,13 @@ export type Release = {
   actual: number | null;
   surprise: number | null;
   report_url: string | null;
+  release?: {
+    published_date: string;
+    period: string;
+    url: string;
+    metrics: Metric[];
+  } | null;
+  release_retrieved_at?: string | null;
 };
 
 export type Snapshot = {
@@ -29,6 +45,7 @@ export type Snapshot = {
   generated_at: string;
   sources: Record<string, string>;
   errors: string[];
+  release_errors?: string[];
   events: Release[];
 };
 
@@ -53,5 +70,15 @@ export function releaseStatus(row: Release, now: number) {
       return 'awaiting release';
     }
   }
-  return row.status.replaceAll('_', ' ');
+  return row.status === 'data_received' ? 'Figures available' : row.status.replaceAll('_', ' ');
+}
+
+
+export function formatFigure(value: Figure | null, units = '') {
+  if (value === null) return 'Unavailable';
+  const format = new Intl.NumberFormat(undefined, { maximumFractionDigits: 3 });
+  const suffix = /(?:%|\bpercent\b)/i.test(units) ? '%' : '';
+  return Array.isArray(value)
+    ? value.map(bound => format.format(bound) + suffix).join('–')
+    : format.format(value) + suffix;
 }

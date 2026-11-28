@@ -1,7 +1,7 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import AwareDatetime, BaseModel, HttpUrl
+from pydantic import AwareDatetime, BaseModel, Field, FiniteFloat, HttpUrl, model_validator
 
 Impact = Literal["high", "medium", "low"]
 Status = Literal[
@@ -27,6 +27,33 @@ class Indicator(BaseModel):
     url: HttpUrl
 
 
+Figure = FiniteFloat | tuple[FiniteFloat, FiniteFloat]
+
+
+class ReleaseMetric(BaseModel):
+    label: str = Field(min_length=1)
+    units: str = Field(min_length=1)
+    actual: Figure
+    previous: Figure | None = None
+    revised: Figure | None = None
+
+    @model_validator(mode="after")
+    def validate_figures(self):
+        for value in (self.actual, self.previous, self.revised):
+            if value is not None and isinstance(value, tuple) != isinstance(self.actual, tuple):
+                raise ValueError("A metric's figures must have the same shape")
+            if isinstance(value, tuple) and value[0] > value[1]:
+                raise ValueError("A range's lower bound must precede its upper bound")
+        return self
+
+
+class ReleaseData(BaseModel):
+    published_date: date
+    period: str = Field(min_length=1)
+    url: HttpUrl
+    metrics: list[ReleaseMetric] = Field(min_length=1)
+
+
 class Event(BaseModel):
     id: str
     indicator: str
@@ -50,3 +77,5 @@ class Event(BaseModel):
     actual: float | None = None
     surprise: float | None = None
     report_url: str | None = None
+    release: ReleaseData | None = None
+    release_retrieved_at: AwareDatetime | None = None
