@@ -145,6 +145,24 @@ try {
   assert.equal(parquet.subarray(0, 4).toString(), 'PAR1');
   assert.equal(parquet.subarray(-4).toString(), 'PAR1');
 
+  const termsLink = nav.getByRole('link', { name: 'Terms', exact: true });
+  await termsLink.click();
+  await page.getByRole('heading', { name: 'Terms', exact: true }).waitFor();
+  const termSearch = page.getByRole('searchbox', { name: 'Search terms' });
+  await termSearch.fill('q/q');
+  await page.getByText('Quarter over quarter (q/q)', { exact: true }).waitFor();
+  assert.equal(await page.getByText('Consumer Price Index (CPI)', { exact: true }).count(), 0);
+  await termSearch.fill('basis points');
+  await page.getByText('Basis point (bp)', { exact: true }).waitFor();
+  await termSearch.fill('zzzz');
+  await page.getByRole('status').filter({ hasText: 'No matching terms' }).waitFor();
+  await page.reload();
+  await page.getByRole('heading', { name: 'Terms', exact: true }).waitFor();
+  assert.equal(await termsLink.getAttribute('aria-current'), 'page');
+  await page.setViewportSize({ width: 320, height: 720 });
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    'Terms overflows at 320px');
+
   await page.setViewportSize({ width: 390, height: 844 });
   for (const [route, heading] of [
     ['overview', 'U.S. macro overview'],
@@ -154,6 +172,7 @@ try {
     [`history/${series.id}`, 'Economic History'],
     ['central-banks', 'Central Banks'],
     ['methodology', 'Methodology'],
+    ['terms', 'Terms'],
   ]) {
     await page.goto(new URL(`#${route}`, homepage).href);
     await page.getByRole('heading', { name: heading, exact: true }).waitFor();
@@ -168,7 +187,7 @@ try {
       `${route} overflows the mobile viewport`);
   }
   assert.deepEqual(errors, []);
-  console.log('Static Pages subpath, keyboard navigation, deep links, downloads and mobile layout passed.');
+  console.log('Static Pages subpath, keyboard navigation, deep links, downloads, Terms search and mobile layout passed.');
 } finally {
   await browser?.close();
   server.close();

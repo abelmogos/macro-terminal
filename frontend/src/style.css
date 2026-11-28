@@ -150,7 +150,7 @@ dialog dt { font-size: .85rem; }
 .metrics small { display: block; }
 .figures-missing { padding: 8px 0; }
 
-@media (max-width: 1080px) {
+@media (max-width: 1200px) {
   .header-inner { flex-wrap: wrap; gap: 6px 16px; padding-block-start: 8px; }
   .primary-nav { order: 2; flex: 1 0 100%; min-height: 39px; flex-wrap: wrap; gap: 0 20px; }
   .primary-nav a { min-height: 36px; }

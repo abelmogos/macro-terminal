@@ -13,6 +13,7 @@ import Research from './Research';
 import Overview, { LatestFigures, UpcomingList } from './Overview';
 import Markets from './Markets';
 import CentralBanks from './CentralBanks';
+import Terms from './Terms';
 import type { ResearchSnapshot } from './researchTypes';
 import type { MarketSnapshot } from './marketTypes';
 import './style.css';
@@ -78,6 +79,7 @@ const navigation = [
   ['history', 'Data Explorer'],
   ['central-banks', 'Central Banks'],
   ['methodology', 'Methodology'],
+  ['terms', 'Terms'],
 ] as const;
 
 function currentPage(hash: string) {
@@ -248,7 +250,7 @@ function App() {
         </> : page === 'central-banks' ? <>
           {error && <p className="notice" role="alert">The schedule snapshot could not be loaded.</p>}
           <CentralBanks events={rows} history={history} now={now} links={researchLinks} zone={viewZone}/>
-        </> : page === 'methodology' ? <Methodology/> : page === 'research' ?
+        </> : page === 'terms' ? <Terms/> : page === 'methodology' ? <Methodology/> : page === 'research' ?
         research ? <Research data={research} resolvedId={researchId}/> :
           <section className="method card"><h1>Research</h1>
             <p role={researchError ? 'alert' : 'status'}>{researchError ?

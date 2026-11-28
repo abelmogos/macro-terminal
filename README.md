@@ -12,7 +12,7 @@ Macro Terminal is an open-source U.S. macroeconomic research platform under deve
    npm ci --prefix frontend && npm run dev --prefix frontend
    ```
 
-4. Leave Terminal open and open the URL beside **Local** in Safari or Chrome. It is usually `http://localhost:5173/`. Start on **Overview** for the latest figures and upcoming events. Use **Markets** for Treasury yields, **Central Banks** for Fed decisions, **Data Explorer** for historical charts and data downloads, or **Research** to browse and download briefs.
+4. Leave Terminal open and open the URL beside **Local** in Safari or Chrome. It is usually `http://localhost:5173/`. Start on **Overview** for the latest figures and upcoming events. Use **Markets** for Treasury yields, **Central Banks** for Fed decisions, **Data Explorer** for historical charts and data downloads, or **Research** to browse and download briefs. **Terms** explains the indicators and abbreviations in plain language.
 
 The included snapshot works with no API key or Python setup. Use the developer setup below to retrieve newer releases.
 
