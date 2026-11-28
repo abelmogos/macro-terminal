@@ -12,6 +12,7 @@ import pyarrow.parquet as pq
 from icalendar import Calendar
 
 from .analytics import SCHEMA, Forecast, _export_rows, summarize_history
+from .markets import read_markets
 from .models import Event
 from .reports import build_reports
 from .research import DISCLAIMER, FORMAT_VERSION, Draft, render_markdown, validate_reports, verify_draft
@@ -239,6 +240,12 @@ def validate_publication(
         if any(row.release and row.release.published_date > publication_day for row in events.values()):
             raise ValueError("Calendar snapshot contains a verified bulletin dated after generation")
         _check_calendar(root, snapshot, events)
+        if (root / "markets.json").exists():
+            markets = read_markets(_inside(root, "markets.json"))
+            if markets.observed_date and markets.observed_date > publication_day:
+                raise ValueError("Treasury snapshot contains a future observation")
+            if markets.retrieved_at and markets.retrieved_at > snapshot_at:
+                raise ValueError("Treasury retrieval timestamp is later than publication")
         history, history_count = _check_history(root, list(events.values()), forecasts, snapshot_at)
         briefs = _briefs(root)
         report_count = _check_research(root, events, history, briefs)

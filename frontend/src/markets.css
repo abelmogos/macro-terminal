@@ -1,0 +1,45 @@
+.markets-page { --market-panel-padding: clamp(14px, 2vw, 22px); --yield-secondary: #d3ac74; }
+:root[data-theme="light"] .markets-page { --yield-secondary: #8c5b18; }
+.markets-observation { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; margin-bottom: 8px; }
+.markets-observation h2, .market-panel h2 { font-size: 1.05rem; font-weight: 650; }
+.markets-observation span, .market-panel-header p, .markets-note { color: var(--muted); font-size: .875rem; }
+.markets-observation time { color: var(--text); }
+.treasury-headlines { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr)); gap: 8px; margin-bottom: 16px; }
+.treasury-headlines > div { display: grid; gap: 3px; align-content: start; padding: 12px; }
+.treasury-headlines dt { font-size: .875rem; color: var(--muted); }
+.treasury-headlines dd { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.treasury-headlines small { font-size: .8rem; color: var(--muted); }
+.markets-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; }
+.market-panel { min-width: 0; padding: var(--market-panel-padding); }
+.market-panel-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px; }
+.market-panel label { display: grid; gap: 4px; min-width: 0; color: var(--muted); font-size: .875rem; }
+.market-panel label select { min-width: 0; max-width: 100%; }
+.market-series-selection { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.yield-chart { margin-block: 14px; }
+.yield-plot svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.yield-plot text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.yield-gridline { stroke: var(--edge); }
+.yield-cursor { stroke: var(--muted); stroke-dasharray: 3 4; stroke-width: .8; }
+.yield-primary { color: var(--accent); }
+.yield-comparison { color: var(--yield-secondary); }
+.yield-plot path { stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.yield-comparison path { stroke-dasharray: 5 3; }
+.yield-plot circle { fill: currentColor; stroke: var(--surface); stroke-width: 1; }
+.yield-plot .yield-dot { stroke: var(--text); }
+.yield-caption { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.yield-caption strong { font-weight: 650; }
+.yield-key::before { content: ''; width: 10px; height: 2px; margin-right: 5px; display: inline-block; vertical-align: middle; background: var(--accent); }
+.yield-key.comparison::before { background: transparent; border-top: 2px dashed var(--yield-secondary); }
+.market-panel .yield-scrubber { display: grid; grid-template-columns: max-content minmax(0, 180px); align-items: center; gap: 10px; margin-top: 8px; }
+.yield-scrubber input { min-height: 26px; width: 100%; border: 0; padding: 0; accent-color: var(--accent); }
+.market-table-scroll { max-width: 100%; overflow-x: auto; }
+.market-table-scroll table { width: 100%; border-collapse: collapse; text-align: left; font-size: .875rem; }
+.market-table-scroll th, .market-table-scroll td { white-space: nowrap; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--edge); }
+.market-table-scroll tbody tr:last-child > * { border-bottom: 0; }
+.market-table-scroll th { font-weight: 620; }
+.market-table-scroll td { font-variant-numeric: tabular-nums; }
+.market-coverage { margin-top: 16px; }
+.market-coverage p { margin-top: 6px; max-width: 78ch; }
+@media (max-width: 850px) {
+  .markets-layout { grid-template-columns: minmax(0, 1fr); }
+}

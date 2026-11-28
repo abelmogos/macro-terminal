@@ -6,6 +6,7 @@ import pytest
 
 from macro_terminal import publish
 from macro_terminal.analytics import export_history, summarize_history
+from macro_terminal.markets import refresh_markets
 from macro_terminal.models import Event, ReleaseData, ReleaseMetric
 from macro_terminal.store import Store
 
@@ -37,7 +38,11 @@ def files(root):
 
 
 @pytest.fixture
-def calendar(tmp_path):
+def calendar(tmp_path, monkeypatch):
+    def cached_markets(output, now, *, offline=False):
+        return refresh_markets(output, now, offline=True)
+
+    monkeypatch.setattr(publish, "refresh_markets", cached_markets)
     root = tmp_path / "calendar"
     confirmed = payroll(date(2026, 10, 2), "payrolls:september")
     due = payroll(date(2026, 11, 6), "payrolls:october")

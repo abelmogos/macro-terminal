@@ -1,6 +1,6 @@
 # Macro Terminal
 
-Macro Terminal is an open-source U.S. macroeconomic research platform under development. Phases 1–6 provide a Python pipeline for official schedules and release figures, SQLite storage, an interactive React calendar, historical charts, source-cited research briefs, CSV and Parquet downloads, a subscribable iCalendar feed, and a GitHub Pages deployment workflow.
+Macro Terminal is an open-source U.S. macroeconomic research platform under development. Phases 1–7 provide a Python pipeline for official schedules and release figures, SQLite storage, an interactive React calendar, historical charts, source-cited research briefs, CSV and Parquet downloads, a subscribable iCalendar feed, a Federal Reserve dashboard, daily Treasury yields, and a GitHub Pages deployment workflow.
 
 ## Open the calendar on a Mac
 
@@ -12,7 +12,7 @@ Macro Terminal is an open-source U.S. macroeconomic research platform under deve
    npm ci --prefix frontend && npm run dev --prefix frontend
    ```
 
-4. Leave Terminal open and open the URL beside **Local** in Safari or Chrome. It is usually `http://localhost:5173/`. Select a card under **Latest published figures** for its official bulletin, click **History** for charts and data downloads, or click **Research** to browse and download briefs.
+4. Leave Terminal open and open the URL beside **Local** in Safari or Chrome. It is usually `http://localhost:5173/`. Start on **Overview** for the latest figures and upcoming events. Use **Markets** for Treasury yields, **Central Banks** for Fed decisions, **Data Explorer** for historical charts and data downloads, or **Research** to browse and download briefs.
 
 The included snapshot works with no API key or Python setup. Use the developer setup below to retrieve newer releases.
 
@@ -31,6 +31,12 @@ npm run dev --prefix frontend
 ```
 
 On Windows, activate with `.venv\Scripts\Activate.ps1`. Use the URL Vite prints. The checked-in snapshot can also be used offline after dependencies have been installed. Run `npm run build --prefix frontend` to produce the static site in `frontend/dist`.
+
+## Market and Fed coverage
+
+**Markets** shows official daily U.S. Treasury par yields, including the 2-, 10-, and 30-year maturities, curve comparisons, and 180 calendar days of available observations. The previous date is the previous published observation, so weekends and holidays are skipped. A failed refresh retains the verified snapshot with a notice. The available series support daily yield comparisons. Intraday market reactions and other asset classes require a licensed, verified feed.
+
+**Central Banks** shows the verified federal funds target range, past decisions, announced FOMC dates, and official links to statements, minutes and projections. No estimate is shown for a future decision.
 
 ## Generate research briefs
 
@@ -79,7 +85,7 @@ The first command checks a live staged build and leaves the current static bundl
 1. Create an empty GitHub repository, push this project's `main` branch, and set `main` as the default branch.
 2. In **Settings → Pages**, set the source to **GitHub Actions**. Enable Actions and allow the publication workflow to write to the default branch. The repository's rules must allow the Actions bot to persist validated data.
 3. Open **Actions → Publish Macro Terminal → Run workflow**. Turn on **preview_only** for a staged validation without a commit or deployment. Set **release_days** to look back farther for missing bulletins.
-4. Run with **preview_only** off to persist and deploy the verified calendar, history and research. The site URL appears on the **deploy** job. Test a calendar report link and a Markdown download after the first deployment.
+4. Run with **preview_only** off to persist and deploy the verified calendar, history and research. The site URL appears on the **deploy** job. Test the Overview, a calendar report link and a Markdown download after the first deployment. The built site uses relative asset paths for GitHub Pages project sites.
 
 Scheduled updates run every six hours, subject to Actions availability. The workflow uses the Actions-issued repository token and standard Pages deployment permissions. It runs without AI credentials. New or corrected research text receives a new content-addressed Markdown version. Earlier Markdown files stay available.
 

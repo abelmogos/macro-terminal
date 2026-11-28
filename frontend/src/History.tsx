@@ -84,7 +84,7 @@ function dateTicks(points: HistoryPoint[], maxLabels: number) {
   return ticks;
 }
 
-function TrendChart({ series, points }: { series: HistorySeries; points: HistoryPoint[] }) {
+export function TrendChart({ series, points }: { series: HistorySeries; points: HistoryPoint[] }) {
   const container = useRef<HTMLDivElement>(null);
   const title = useId();
   const [width, setWidth] = useState(680);

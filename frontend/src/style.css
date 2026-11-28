@@ -11,6 +11,8 @@
   --accent: #82b4ff;
   --current: #172842;
   --warning: #f6cb84;
+  --positive: #7dd9a6;
+  --negative: #ffa1a1;
   font-family: "Inter", system-ui, sans-serif;
 }
 :root[data-theme="light"] {
@@ -24,6 +26,8 @@
   --accent: #1c55a8;
   --current: #e5efff;
   --warning: #764800;
+  --positive: #0e6a3f;
+  --negative: #a4262f;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); }
@@ -51,9 +55,9 @@ button:hover, .button:hover { background: var(--hover); }
 .brand-icon i:nth-child(2) { height: 65%; }
 .brand-icon i:nth-child(3) { height: 52%; }
 .brand-icon i:nth-child(4) { height: 100%; }
-nav { display: flex; gap: 22px; align-self: stretch; }
-nav a { display: grid; align-items: center; color: var(--muted); border-bottom: 2px solid transparent; font-size: .9rem; }
-nav a[aria-current] { border-color: var(--accent); color: var(--text); }
+.primary-nav { display: flex; gap: clamp(12px, 1.6vw, 24px); align-self: stretch; }
+.primary-nav a { display: grid; align-items: center; color: var(--muted); border-bottom: 2px solid transparent; font-size: .9rem; white-space: nowrap; }
+.primary-nav a[aria-current] { border-color: var(--accent); color: var(--text); }
 .theme { margin-left: auto; white-space: nowrap; }
 main { padding-top: 38px; }
 .title-row { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 24px; }
@@ -123,7 +127,6 @@ dialog dt { font-size: .85rem; }
 }
 @media (max-width: 600px) {
   .header-inner { flex-wrap: wrap; gap: 4px 10px; padding-top: 8px; }
-  nav { order: 2; flex: 1 0 100%; min-height: 39px; }
   main { padding-top: 24px; }
   .title-row { align-items: start; flex-direction: column; }
   .filters { grid-template-columns: 1fr 1fr; }
@@ -146,3 +149,13 @@ dialog dt { font-size: .85rem; }
 .metrics td { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .metrics small { display: block; }
 .figures-missing { padding: 8px 0; }
+
+@media (max-width: 1080px) {
+  .header-inner { flex-wrap: wrap; gap: 6px 16px; padding-block-start: 8px; }
+  .primary-nav { order: 2; flex: 1 0 100%; min-height: 39px; flex-wrap: wrap; gap: 0 20px; }
+  .primary-nav a { min-height: 36px; }
+}
+@media (max-width: 480px) {
+  .primary-nav { gap: 0 14px; }
+  .primary-nav a { font-size: .875rem; }
+}

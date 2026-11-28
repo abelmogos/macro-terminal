@@ -5,12 +5,16 @@ import dayGridPlugin from '@fullcalendar/daygrid';
 import listPlugin from '@fullcalendar/list';
 import luxonPlugin from '@fullcalendar/luxon3';
 import { DateTime } from 'luxon';
-import { countdown, formatFigure, releaseStatus, releaseTime } from './calendar';
+import { formatFigure, releaseStatus, releaseTime } from './calendar';
 import type { Release, Snapshot } from './calendar';
 import type { HistorySnapshot } from './historyTypes';
 import History from './History';
 import Research from './Research';
+import Overview, { LatestFigures, UpcomingList } from './Overview';
+import Markets from './Markets';
+import CentralBanks from './CentralBanks';
 import type { ResearchSnapshot } from './researchTypes';
+import type { MarketSnapshot } from './marketTypes';
 import './style.css';
 
 const base = import.meta.env.BASE_URL;
@@ -66,11 +70,19 @@ function Details({ row, zone, now, close, researchId }: {
   </dialog>;
 }
 
+const navigation = [
+  ['overview', 'Overview'],
+  ['calendar', 'Calendar'],
+  ['research', 'Research'],
+  ['markets', 'Markets'],
+  ['history', 'Data Explorer'],
+  ['central-banks', 'Central Banks'],
+  ['methodology', 'Methodology'],
+] as const;
+
 function currentPage(hash: string) {
-  if (hash === '#methodology') return 'methodology';
-  if (hash === '#history' || hash.startsWith('#history/')) return 'history';
-  if (hash === '#research' || hash.startsWith('#research/')) return 'research';
-  return 'calendar';
+  const route = hash.slice(1).split('/')[0];
+  return navigation.find(([id]) => id === route)?.[0] ?? 'overview';
 }
 
 function Methodology() {
@@ -85,6 +97,8 @@ function Methodology() {
     <p>“Figures available” means the collector verified a matching official bulletin. “Awaiting release” means the scheduled time passed and the calendar has yet to confirm figures. “Postponed” flags a listing that the source removed or marked cancelled.</p>
     <h2>Market impact and figures</h2>
     <p>Each figure comes from the linked bulletin and reflects what that bulletin reported for that release. Previous values use the comparison reported in the same bulletin. Revised values appear when the bulletin provides a comparable revision. Market impact ratings come from the indicator configuration.</p>
+    <h2>Treasury yields</h2>
+    <p>Market Intelligence uses daily U.S. Treasury par yield observations. Daily changes are the difference between published observations for the same maturity, in basis points. The data has no intraday timestamps for release reactions.</p>
     <h2>Historical calculations</h2>
     <p>Charts use the latest captured bulletin estimate for each reporting period. The observation table and downloads retain earlier estimates and their publication dates. Rolling statistics use up to 12 observations. The percentile ranks the latest figure against earlier comparable observations. A missing release creates a gap.</p>
     <p>Previous-period revisions are the revised value minus the previously reported value in the same bulletin. A same-period estimate change compares consecutive bulletins for that period. Consensus and surprises appear in History when a sourced forecast is supplied for the exact release and series.</p>
@@ -103,6 +117,8 @@ function App() {
   const [researchLinks, setResearchLinks] = useState<Record<string, string>>({});
   const [history, setHistory] = useState<HistorySnapshot>();
   const [historyError, setHistoryError] = useState(false);
+  const [markets, setMarkets] = useState<MarketSnapshot>();
+  const [marketsError, setMarketsError] = useState(false);
   const [zone, setZone] = useState('America/New_York');
   const [query, setQuery] = useState('');
   const [country, setCountry] = useState('');
@@ -138,7 +154,7 @@ function App() {
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('macro-theme', theme); }, [theme]);
 
   useEffect(() => {
-    if (page !== 'history' || history) return;
+    if ((page !== 'history' && page !== 'central-banks') || history) return;
     const controller = new AbortController();
     setHistoryError(false);
     fetch(base + 'calendar/analytics/history.json', { signal: controller.signal })
@@ -163,7 +179,21 @@ function App() {
     return () => controller.abort();
   }, [page, research]);
 
+  useEffect(() => {
+    if ((page !== 'overview' && page !== 'markets') || markets) return;
+    const controller = new AbortController();
+    setMarketsError(false);
+    fetch(base + 'calendar/markets.json', { signal: controller.signal })
+      .then(response => { if (!response.ok) throw Error('Market data unavailable'); return response.json(); })
+      .then(data => {
+        if (data.schema_version !== 1 || !Array.isArray(data.series)) throw Error('Market data unavailable');
+        setMarkets(data);
+      }).catch(() => { if (!controller.signal.aborted) setMarketsError(true); });
+    return () => controller.abort();
+  }, [page, markets]);
+
   const rows = snapshot?.events ?? [];
+  const viewZone = zone === 'local' ? localZone : zone;
   const latestByIndicator = new Map<string, Release>();
   for (const row of rows) {
     const previous = latestByIndicator.get(row.indicator)?.release;
@@ -180,10 +210,12 @@ function App() {
     (!country || row.country === country) && (!category || row.category === category) &&
     (!impact || row.impact === impact) &&
     [row.name, row.title, row.agency, row.period, row.category, row.country].join(' ').toLowerCase().includes(needle));
-  const upcoming = filtered.filter(row => row.status === 'scheduled' && (
+  const easternDate = DateTime.fromMillis(now, { zone: 'America/New_York' }).toISODate()!;
+  const scheduled = (page === 'calendar' ? filtered : rows).filter(row => row.status === 'scheduled' && (
     row.scheduled_at ? Date.parse(row.scheduled_at) > now
-      : row.source_date >= DateTime.fromMillis(now, { zone: 'America/New_York' }).toISODate()!
-  )).slice(0, 6);
+      : row.source_date >= easternDate
+  ));
+  const upcoming = scheduled.slice(0, 6);
   const stale = snapshot && (!Object.keys(snapshot.sources).length ||
     Object.values(snapshot.sources).some(stamp => now - Date.parse(stamp) > 30 * 3600_000));
 
@@ -199,18 +231,24 @@ function App() {
   return <>
     <header className="shell-header">
       <div className="header-inner">
-        <a className="brand" href="#calendar"><span className="brand-icon" aria-hidden="true"><i/><i/><i/><i/></span>Macro<span> Terminal</span></a>
-        <nav aria-label="Main navigation">
-          <a href="#calendar" aria-current={page === 'calendar' ? 'page' : undefined}>Calendar</a>
-          <a href="#history" aria-current={page === 'history' ? 'page' : undefined}>History</a>
-          <a href="#research" aria-current={page === 'research' ? 'page' : undefined}>Research</a>
-          <a href="#methodology" aria-current={page === 'methodology' ? 'page' : undefined}>Methodology</a>
+        <a className="brand" href="#overview"><span className="brand-icon" aria-hidden="true"><i/><i/><i/><i/></span>Macro<span> Terminal</span></a>
+        <nav className="primary-nav" aria-label="Main navigation">
+          {navigation.map(([route, label]) => <a key={route} href={`#${route}`}
+            aria-current={page === route ? 'page' : undefined}>{label}</a>)}
         </nav>
         <button className="theme" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
       </div>
     </header>
     <main>
-      {page === 'methodology' ? <Methodology/> : page === 'research' ?
+      {page === 'overview' ? <Overview snapshot={snapshot} latest={latest} upcoming={upcoming}
+        markets={markets} now={now} zone={viewZone} stale={!!stale} error={error}
+        links={researchLinks} select={setSelected}/> : page === 'markets' ? <>
+          {marketsError && <p className="notice" role="alert">The market snapshot could not be loaded.</p>}
+          <Markets data={markets}/>
+        </> : page === 'central-banks' ? <>
+          {error && <p className="notice" role="alert">The schedule snapshot could not be loaded.</p>}
+          <CentralBanks events={rows} history={history} now={now} links={researchLinks} zone={viewZone}/>
+        </> : page === 'methodology' ? <Methodology/> : page === 'research' ?
         research ? <Research data={research} resolvedId={researchId}/> :
           <section className="method card"><h1>Research</h1>
             <p role={researchError ? 'alert' : 'status'}>{researchError ?
@@ -237,20 +275,7 @@ function App() {
         {!!snapshot?.release_errors?.length && <p className="notice" role="status">
           Figure collection was incomplete for {snapshot.release_errors.map(id => agencyNames[id] ?? id).join(', ')}. Previously confirmed figures are still available.
         </p>}
-        {!!latest.length && <section className="latest" aria-labelledby="latest-heading">
-          <h2 id="latest-heading">Latest published figures</h2>
-          <div className="latest-grid">
-            {latest.map(row => {
-              const metric = row.release!.metrics[0];
-              return <button className="latest-release card" key={row.id} onClick={() => setSelected(row)} aria-label={`View ${row.name} figures, ${formatFigure(metric.actual, metric.units)}, ${metric.units}, ${row.release!.period}`}>
-                <span>{row.name}</span>
-                <strong>{formatFigure(metric.actual, metric.units)}</strong>
-                <small>{metric.label} · {metric.units}</small>
-                <small>{row.release!.period}</small>
-              </button>;
-            })}
-          </div>
-        </section>}
+        <LatestFigures rows={latest} select={setSelected}/>
         <section className="filters card" aria-label="Calendar filters">
           <label className="search">Search releases<input type="search" placeholder="Indicator, agency or reporting period" value={query} onChange={event => setQuery(event.target.value)}/></label>
           <label>Country<select value={country} onChange={event => setCountry(event.target.value)}><option value="">All countries</option>{countries.map(value => <option key={value}>{value}</option>)}</select></label>
@@ -291,13 +316,8 @@ function App() {
           </section>
           <aside className="upcoming card">
             <div className="upcoming-header"><h2>Upcoming releases</h2></div>
-            {upcoming.length ? <ol>{upcoming.map(row => <li key={row.id}>
-              <button className="upcoming-row" onClick={() => setSelected(row)}>
-                <span className="date-tile"><small>{releaseTime(row, zone === 'local' ? localZone : zone, 'LLL')}</small><strong>{releaseTime(row, zone === 'local' ? localZone : zone, 'dd')}</strong></span>
-                <span className="release-text"><strong>{row.name}</strong><small>{agencyNames[row.source] ?? row.agency} · {row.scheduled_at ? releaseTime(row, zone === 'local' ? localZone : zone, 'h:mm a ZZZZ') : 'Time unavailable'}</small></span>
-                {row.scheduled_at && <span className="countdown">{countdown(row.scheduled_at, now)}</span>}
-              </button>
-            </li>)}</ol> : <p className="empty">{snapshot ? 'No upcoming releases match these filters.' : 'Awaiting calendar feed.'}</p>}
+            {upcoming.length ? <UpcomingList rows={upcoming} now={now} zone={viewZone} select={setSelected}/> :
+              <p className="empty">{snapshot ? 'No upcoming releases match these filters.' : 'Awaiting calendar feed.'}</p>}
             <div className="source-note">
               <h3>Schedule sources</h3>
               {official.map(([name, url]) => <a key={url} href={url}>{name}</a>)}
@@ -312,7 +332,7 @@ function App() {
       </>}
       <footer>Macro Terminal <span>·</span> Economic research tools</footer>
     </main>
-    {selected && <Details row={selected} zone={zone === 'local' ? localZone : zone} now={now} close={() => setSelected(undefined)} researchId={researchLinks[selected.id]}/>}
+    {selected && <Details row={selected} zone={viewZone} now={now} close={() => setSelected(undefined)} researchId={researchLinks[selected.id]}/>}
   </>;
 }
 

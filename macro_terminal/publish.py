@@ -14,6 +14,7 @@ from filelock import FileLock, Timeout
 
 from .__main__ import refresh_calendar
 from .analytics import Forecast, export_history, read_forecasts, summarize_history
+from .markets import refresh_markets
 from .models import Event
 from .publication_validation import validate_publication
 from .research import build_reports, canonical, export_reports, validate_reports
@@ -33,7 +34,7 @@ def copy_seed(source: Path, staged: Path):
     """Carry the normalized calendar and immutable brief versions into staging."""
     if not source.exists():
         return
-    for name in ("events.json", "macro-terminal.ics"):
+    for name in ("events.json", "macro-terminal.ics", "markets.json"):
         if (source / name).is_file():
             shutil.copy2(source / name, staged / name)
     old_archive = source / "research"
@@ -116,6 +117,7 @@ def prepare_publication(
 
             # Keep report context and all exports on the same dated calendar snapshot.
             snapshot_at = datetime.fromisoformat(snapshot["generated_at"])
+            markets = refresh_markets(staged, snapshot_at, offline=offline)
             history = summarize_history(events, snapshot_at, forecasts)
             if offline:
                 export_history(staged / "analytics", history)
@@ -133,6 +135,8 @@ def prepare_publication(
             manifest = {
                 "schema_version": 1, "snapshot_at": snapshot["generated_at"],
                 "schedule_errors": schedule_errors, "release_errors": release_errors,
+                "market_observation_date": markets.observed_date.isoformat() if markets.observed_date else None,
+                "market_error": markets.error,
                 **counts,
             }
             atomic_write(staged / "publication.json", canonical(manifest) + b"\n")

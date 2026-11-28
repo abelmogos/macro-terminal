@@ -1,0 +1,35 @@
+.overview-title { padding-block-end: 18px; border-bottom: 1px solid var(--edge); }
+.overview-time { color: var(--muted); display: grid; gap: 2px; font-size: .8rem; text-align: right; white-space: nowrap; }
+.overview-time time { color: var(--text); font-variant-numeric: tabular-nums; }
+.overview .latest-release { min-height: 120px; }
+.overview .latest-release > span { font-weight: 650; }
+.overview .latest-release > strong { font-size: clamp(1.35rem, 2vw, 1.75rem); }
+.overview-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr); gap: 16px; align-items: start; }
+.overview-stack { display: grid; gap: 16px; min-width: 0; }
+.overview-panel { overflow: hidden; }
+.overview-panel > header { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--edge); }
+.overview-panel > header h2 { font-weight: 680; font-size: 1rem; }
+.overview-panel > header a { white-space: nowrap; font-size: .85rem; }
+.overview-panel > header a:hover, .overview-briefs a:hover strong { text-decoration: underline; }
+.overview-yields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 14px 16px; }
+.overview-yields > div + div { border-left: 1px solid var(--edge); padding-left: 16px; }
+.overview-yields dt { color: var(--muted); font-size: .85rem; }
+.overview-yields dd { font-size: 1.35rem; font-weight: 680; font-variant-numeric: tabular-nums; }
+.overview-yields dd + dd { color: var(--muted); font-size: .8rem; }
+.overview-yields dd.positive { color: var(--positive); }
+.overview-yields dd.negative { color: var(--negative); }
+.overview-panel-note { border-top: 1px solid var(--edge); padding: 10px 16px; font-size: .8rem; color: var(--muted); }
+.overview-briefs { list-style: none; margin: 0; padding: 0; }
+.overview-briefs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 10px 16px; align-items: center; }
+.overview-briefs li + li { border-top: 1px solid var(--edge); }
+.overview-briefs a { display: grid; gap: 2px; font-size: .9rem; }
+.overview-briefs small, .overview-briefs time { color: var(--muted); font-size: .8rem; }
+.overview .upcoming-row { padding-inline: 16px; }
+@media (max-width: 760px) {
+  .overview-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .overview-time { text-align: left; }
+  .overview-yields > div + div { padding-left: 10px; }
+  .overview-yields dd { font-size: 1.1rem; }
+}
