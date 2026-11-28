@@ -9,6 +9,7 @@ from pathlib import Path
 import requests
 import yaml
 
+from .analytics import export_history, read_forecasts, summarize_history
 from .collection import collect_releases
 from .models import Indicator, Source
 from .sources import EASTERN, PARSERS, bls_periods, enrich_fed_times, session
@@ -24,10 +25,24 @@ def main() -> int:
     parser.add_argument("--strict", action="store_true", help="Exit nonzero if any official source fails.")
     parser.add_argument("--release-days", type=int, default=45,
                         help="Collect missing bulletins from this many days back. Zero refreshes schedules only.")
+    parser.add_argument("--history-only", action="store_true",
+                        help="Rebuild historical analytics from the local database or saved calendar snapshot.")
+    parser.add_argument("--forecasts", type=Path,
+                        help="Optional JSON of attributed, timestamped manual consensus forecasts.")
     args = parser.parse_args()
     if not 0 <= args.release_days <= 3650:
         parser.error("--release-days must be between 0 and 3650")
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    forecasts_path = args.forecasts or Path("config/forecasts.json")
+    forecasts = read_forecasts(forecasts_path) if args.forecasts or forecasts_path.exists() else []
+    if args.history_only:
+        with Store(args.database) as db:
+            db.restore(args.output / "events.json")
+            rows = db.read()
+            if not rows:
+                parser.error("No local calendar snapshot or database to analyze")
+            export_history(args.output / "analytics", summarize_history(rows, datetime.now(UTC), forecasts))
+        return 0
     sources = {key: Source.model_validate(value) for key, value in
                yaml.safe_load(Path("config/sources.yaml").read_text()).items()}
     indicators = [Indicator.model_validate(value) for value in
@@ -72,7 +87,10 @@ def main() -> int:
                 errors.append(key)
                 LOG.exception("Schedule sync failed for %s", key)
         release_errors = collect_releases(db, client, args.release_days)
-        db.export(args.output, datetime.now(UTC), errors, release_errors)
+        now = datetime.now(UTC)
+        history = summarize_history(db.read(), now, forecasts)
+        db.export(args.output, now, errors, release_errors)
+        export_history(args.output / "analytics", history)
     return int(len(errors) == len(sources) or (args.strict and bool(errors or release_errors)))
 
 

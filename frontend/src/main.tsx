@@ -7,6 +7,8 @@ import luxonPlugin from '@fullcalendar/luxon3';
 import { DateTime } from 'luxon';
 import { countdown, formatFigure, releaseStatus, releaseTime } from './calendar';
 import type { Release, Snapshot } from './calendar';
+import type { HistorySnapshot } from './historyTypes';
+import History from './History';
 import './style.css';
 
 const base = import.meta.env.BASE_URL;
@@ -59,6 +61,12 @@ function Details({ row, zone, now, close }: { row: Release; zone: string; now: n
   </dialog>;
 }
 
+function currentPage() {
+  if (location.hash === '#methodology') return 'methodology';
+  if (location.hash === '#history') return 'history';
+  return 'calendar';
+}
+
 function Methodology() {
   return <section className="method card">
     <h1>Methodology</h1>
@@ -70,14 +78,19 @@ function Methodology() {
     <h2>Publication status</h2>
     <p>“Figures available” means the collector verified a matching official bulletin. “Awaiting release” means the scheduled time passed and the calendar has yet to confirm figures. “Postponed” flags a listing that the source removed or marked cancelled.</p>
     <h2>Market impact and figures</h2>
-    <p>Each figure comes from the linked bulletin and reflects what that bulletin reported for that release. Previous values use the comparison reported in the same bulletin. Revised values appear when the bulletin provides a comparable revision. Market consensus forecasts and surprises are currently unavailable. Market impact ratings come from the indicator configuration.</p>
+    <p>Each figure comes from the linked bulletin and reflects what that bulletin reported for that release. Previous values use the comparison reported in the same bulletin. Revised values appear when the bulletin provides a comparable revision. Market impact ratings come from the indicator configuration.</p>
+    <h2>Historical calculations</h2>
+    <p>Charts use the latest captured bulletin estimate for each reporting period. The observation table and downloads retain earlier estimates and their publication dates. Rolling statistics use up to 12 observations. The percentile ranks the latest figure against earlier comparable observations. A missing release creates a gap.</p>
+    <p>Previous-period revisions are the revised value minus the previously reported value in the same bulletin. A same-period estimate change compares consecutive bulletins for that period. Consensus and surprises appear in History when a sourced forecast is supplied for the exact release and series.</p>
   </section>;
 }
 
 function App() {
   const [snapshot, setSnapshot] = useState<Snapshot>();
   const [error, setError] = useState(false);
-  const [page, setPage] = useState(location.hash === '#methodology' ? 'methodology' : 'calendar');
+  const [page, setPage] = useState(currentPage);
+  const [history, setHistory] = useState<HistorySnapshot>();
+  const [historyError, setHistoryError] = useState(false);
   const [zone, setZone] = useState('America/New_York');
   const [query, setQuery] = useState('');
   const [country, setCountry] = useState('');
@@ -101,12 +114,25 @@ function App() {
         setSnapshot(data);
       }).catch(() => { if (!controller.signal.aborted) setError(true); });
     const timer = window.setInterval(() => setNow(Date.now()), 15_000);
-    const hashChange = () => setPage(location.hash === '#methodology' ? 'methodology' : 'calendar');
+    const hashChange = () => setPage(currentPage());
     window.addEventListener('hashchange', hashChange);
     return () => { controller.abort(); clearInterval(timer); window.removeEventListener('hashchange', hashChange); };
   }, []);
 
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('macro-theme', theme); }, [theme]);
+
+  useEffect(() => {
+    if (page !== 'history' || history) return;
+    const controller = new AbortController();
+    setHistoryError(false);
+    fetch(base + 'calendar/analytics/history.json', { signal: controller.signal })
+      .then(response => { if (!response.ok) throw Error('History unavailable'); return response.json(); })
+      .then(data => {
+        if (data.schema_version !== 1 || !Array.isArray(data.series)) throw Error('History unavailable');
+        setHistory(data);
+      }).catch(() => { if (!controller.signal.aborted) setHistoryError(true); });
+    return () => controller.abort();
+  }, [page, history]);
 
   const rows = snapshot?.events ?? [];
   const latestByIndicator = new Map<string, Release>();
@@ -147,13 +173,19 @@ function App() {
         <a className="brand" href="#calendar"><span className="brand-icon" aria-hidden="true"><i/><i/><i/><i/></span>Macro<span> Terminal</span></a>
         <nav aria-label="Main navigation">
           <a href="#calendar" aria-current={page === 'calendar' ? 'page' : undefined}>Calendar</a>
+          <a href="#history" aria-current={page === 'history' ? 'page' : undefined}>History</a>
           <a href="#methodology" aria-current={page === 'methodology' ? 'page' : undefined}>Methodology</a>
         </nav>
         <button className="theme" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
       </div>
     </header>
     <main>
-      {page === 'methodology' ? <Methodology/> : <>
+      {page === 'methodology' ? <Methodology/> : page === 'history' ?
+        history ? <History data={history}/> :
+          <section className="method card"><h1>Historical analysis</h1>
+            <p role={historyError ? 'alert' : 'status'}>{historyError ?
+              'The historical data could not be loaded. Reload to try again.' : 'Loading historical data…'}</p>
+          </section> : <>
         <div className="title-row">
           <div><h1>Economic Calendar</h1><p>Track scheduled U.S. economic releases and Federal Reserve decisions.</p></div>
           <div className="feed-actions">

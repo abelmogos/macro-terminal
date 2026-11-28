@@ -3,3 +3,4 @@ icalendar>=6,<8
 pydantic>=2,<3
 requests>=2.32,<3
 PyYAML>=6,<7
+pyarrow>=19,<25
