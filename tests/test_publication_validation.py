@@ -182,3 +182,10 @@ def test_requires_exact_approval_for_public_ai_commentary(stage):
     mutate_json(stage / "research/reports.json", change_choice)
     with pytest.raises(ValueError, match="unapproved commentary"):
         validate_publication(stage)
+
+
+@pytest.mark.parametrize("retrieved", ["2026-11-06T13:29:59+00:00", "2026-11-29T00:00:00+00:00"])
+def test_rejects_retrieval_outside_publication_window(stage, retrieved):
+    mutate_json(stage / "events.json", lambda snapshot: snapshot["events"][0].update(release_retrieved_at=retrieved))
+    with pytest.raises(ValueError, match="retrieval timestamp"):
+        validate_publication(stage)

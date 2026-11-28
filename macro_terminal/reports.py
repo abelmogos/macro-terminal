@@ -40,6 +40,38 @@ CONTEXT = {
             "The labor market helps establish whether price pressures are moderating alongside stable demand.",
         ),
     ),
+    "ppi": Interpretation(
+        analysis="The final demand Producer Price Index measures prices received by domestic producers. Its goods and services components can move differently. The measure excluding food, energy and trade services removes several sources of short-term variation.",
+        policy="Persistent producer price pressure can inform the inflation outlook. Pass-through to consumer prices depends on contracts, margins and final demand. CPI and PCE provide separate evidence on prices paid by consumers.",
+        markets="Producer costs and selling prices can affect profit margins. If the release changes broader inflation expectations, Treasury yields and the dollar could respond.",
+        base="If producer prices move unevenly, subsequent goods and services releases can clarify the underlying trend.",
+        upside="Moderating producer prices with firm demand could allow inflation to ease without a sharp slowdown.",
+        downside="Broad gains in producer prices alongside weaker demand could strain margins and slow disinflation.",
+        catalysts="Watch the next CPI, PCE and producer price releases.",
+        risks="Energy swings, trade margins and revisions can change the headline reading. Pass-through to final consumers can be incomplete or delayed.",
+        focus=(
+            "Compare the goods and services components before interpreting the aggregate as a broad price move.",
+            "Producer prices and consumer prices use different coverage and can move in different directions.",
+            "A consistent pattern across producer and consumer price measures would give more evidence on persistence.",
+            "Trade margins can move differently from the prices producers receive for goods and services.",
+        ),
+    ),
+    "jolts": Interpretation(
+        analysis="Job openings are positions open on the last business day of the reference month. Hires, quits and layoffs measure flows over the month. Joint moves provide more context about hiring demand and worker turnover.",
+        policy="The Fed can use vacancies and turnover alongside payrolls, unemployment and earnings to gauge labor-market balance. A single survey reading carries sampling and revision uncertainty.",
+        markets="Sustained changes in hiring demand can affect growth and rate expectations. The implications for equities and Treasury yields also depend on earnings and inflation.",
+        base="If vacancies and hiring remain close to recent readings, later payrolls and unemployment figures can clarify how labor demand is evolving.",
+        upside="Stable hiring with lower vacancies and fewer layoffs could point to improving labor-market balance.",
+        downside="Fewer openings and hires alongside more layoffs could raise the risk of weaker employment and consumption.",
+        catalysts="Watch the next employment situation, jobless claims and JOLTS releases.",
+        risks="The survey measures stocks and flows at different times. Response rates, seasonal adjustment and benchmarking can affect month-to-month comparisons.",
+        focus=(
+            "Use hiring as a separate check on changes in advertised openings.",
+            "Watch quits and layoffs together for evidence on worker confidence and employer demand.",
+            "Compare vacancy trends with payroll and unemployment releases before drawing a policy conclusion.",
+            "Interpret small monthly changes in light of sampling uncertainty and later revisions.",
+        ),
+    ),
     "pce": Interpretation(
         analysis="PCE prices measure the cost of personal consumption using a broad expenditure basket. Core PCE excludes food and energy. Where spending figures are available, the inflation-adjusted measure is the direct signal for changes in consumption volume.",
         policy="PCE inflation is the Fed's preferred measure for assessing its inflation objective. Repeated firm readings could delay easing, while corroborated cooling would give policymakers more flexibility.",
@@ -111,6 +143,16 @@ DETAIL_METRICS = {
     "cpi": (
         ("Headline CPI (annual)", None), ("Core CPI (monthly)", None), ("Core CPI (annual)", None),
     ),
+    "ppi": (
+        ("Headline PPI (annual)", None),
+        ("PPI less food, energy, and trade services (monthly)", None),
+        ("Final demand goods PPI (monthly)", None),
+        ("Final demand services PPI (monthly)", None),
+    ),
+    "jolts": (
+        ("Job openings rate", None), ("Total nonfarm hires", None),
+        ("Total nonfarm quits", None), ("Total nonfarm layoffs and discharges", None),
+    ),
     "pce": (
         ("PCE price index", "% y/y"), ("Core PCE price index", "% m/m"), ("Core PCE price index", "% y/y"),
         ("Real personal spending", None), ("Personal income", None),
@@ -141,6 +183,10 @@ def _value(value, units: str) -> str:
         return f"{_number(value)}%"
     if units.startswith("Thousands of jobs"):
         return f"{_number(value)} thousand jobs"
+    if units.startswith("Thousands of openings"):
+        return f"{_number(value)} thousand openings"
+    if units == "Thousands, seasonally adjusted":
+        return f"{_number(value)} thousand (seasonally adjusted)"
     if units.startswith("USD per hour"):
         return f"${_number(value)} per hour"
     return f"{_number(value)} {units}"
@@ -251,7 +297,7 @@ def _forecast(event: Event, point: dict) -> tuple[float | None, str | None]:
 
 def _highlights(event: Event, figures: list[dict]) -> list[str]:
     highlights = []
-    for label, units in DETAIL_METRICS[event.indicator]:
+    for label, units in DETAIL_METRICS.get(event.indicator, ()):
         for figure in figures[1:]:
             if ((figure["label"] == label or figure["label"].startswith(f"{label} ("))
                     and (units is None or units == figure["units"])):

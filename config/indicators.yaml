@@ -43,3 +43,21 @@
   impact: high
   units: Percent target range
   url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+- id: ppi
+  name: Producer Price Index
+  source: bls
+  pattern: '^Producer Price Index$'
+  category: Inflation
+  country: US
+  impact: high
+  units: Percent change
+  url: https://www.bls.gov/schedule/news_release/ppi.htm
+- id: jolts
+  name: JOLTS Job Openings
+  source: bls
+  pattern: '^Job Openings and Labor Turnover Survey$'
+  category: Labour market
+  country: US
+  impact: medium
+  units: Thousands of openings
+  url: https://www.bls.gov/schedule/news_release/jolts.htm

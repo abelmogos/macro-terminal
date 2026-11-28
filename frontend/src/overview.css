@@ -33,3 +33,12 @@
   .overview-yields > div + div { padding-left: 10px; }
   .overview-yields dd { font-size: 1.1rem; }
 }
+
+.overview .latest-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.overview .latest-release small { overflow-wrap: anywhere; }
+@media (max-width: 1150px) {
+  .overview .latest-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .overview .latest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

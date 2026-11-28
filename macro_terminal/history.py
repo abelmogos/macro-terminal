@@ -18,7 +18,8 @@ MONTHS = {label.lower(): month for month, label in enumerate(month_name) if mont
 MONTH_PATTERN = "|".join(MONTHS)
 MONTHLY_PERIOD = re.compile(rf"(?:(?:{MONTH_PATTERN}) and )?({MONTH_PATTERN}) (\d{{4}})", re.I)
 CADENCES: dict[str, Cadence] = {
-    "cpi": "monthly", "payrolls": "monthly", "pce": "monthly", "gdp": "quarterly", "fomc": "meeting",
+    "cpi": "monthly", "payrolls": "monthly", "pce": "monthly", "ppi": "monthly",
+    "jolts": "monthly", "gdp": "quarterly", "fomc": "meeting",
 }
 GDP_LABEL = "Real GDP growth"
 GDP_UNITS = "% q/q, annualized"

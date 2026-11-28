@@ -110,3 +110,22 @@ def test_report_omits_unverified_events_and_keeps_cpi_basis():
     assert "2.7% (year over year, unadjusted)" in _paragraphs(report, "Detailed economic analysis")
     assert report["scheduled_at"] == cpi.scheduled_at.isoformat()
     assert report["retrieved_at"] == NOW.isoformat()
+
+
+def test_expansion_briefs_use_new_exact_series_and_secondary_figures():
+    monthly = "% month over month, seasonally adjusted"
+    ppi = _event(
+        "ppi", "2026-11-13", "October 2026", "Headline PPI (monthly)", monthly, 0.3,
+        other_metrics=[ReleaseMetric(label="Final demand goods PPI (monthly)", units=monthly, actual=0.5)],
+    )
+    jolts = _event(
+        "jolts", "2026-11-03", "September 2026", "Total nonfarm job openings",
+        "Thousands of openings, seasonally adjusted", 7523,
+        other_metrics=[ReleaseMetric(label="Total nonfarm hires", units="Thousands, seasonally adjusted", actual=5200)],
+    )
+    reports = {row["indicator"]: row for row in build_reports([ppi, jolts], summarize_history([ppi, jolts], NOW))}
+    assert reports["ppi"]["history_url"].startswith("#history/ppi-headline-ppi-monthly")
+    assert "0.5%" in _paragraphs(reports["ppi"], "Detailed economic analysis")
+    assert reports["jolts"]["history_url"].startswith("#history/jolts-total-nonfarm-job-openings")
+    assert "7,523 thousand openings" in _paragraphs(reports["jolts"], "Executive summary")
+    assert "5,200 thousand" in _paragraphs(reports["jolts"], "Detailed economic analysis")

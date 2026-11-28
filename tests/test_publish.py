@@ -137,3 +137,19 @@ def test_interrupted_install_restores_previous_tree(tmp_path, monkeypatch):
         publish.promote(staged, output, backup)
     assert (output / "events.json").read_text() == "prior"
     assert not backup.exists()
+
+
+def test_verification_reads_actual_public_files_and_exact_manifest(calendar):
+    root, state, _ = calendar
+    expected = publish.prepare_publication(root, state, [], 0, offline=True)
+    assert publish.verify_publication(root, []) == expected
+    manifest = root / "publication.json"
+    original = manifest.read_bytes()
+    manifest.write_text(json.dumps({**expected, "briefs": 999}))
+    with pytest.raises(ValueError, match="manifest disagrees"):
+        publish.verify_publication(root, [])
+    manifest.write_bytes(original)
+    (root / "analytics" / "history.csv").write_text("corrupt")
+    assert publish.prepare_publication(root, state, [], 0, offline=True, check_only=True)["briefs"] == 1
+    with pytest.raises(ValueError, match="History CSV disagrees"):
+        publish.verify_publication(root, [])

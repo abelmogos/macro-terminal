@@ -70,3 +70,17 @@ def test_release_metric_rejects_inverted_ranges_and_non_finite_values():
         ReleaseMetric(label="Target range", units="Percent", actual=(4.0, 3.75))
     with pytest.raises(ValidationError):
         ReleaseMetric(label="CPI", units="Percent", actual=float("nan"))
+
+
+def test_retimed_calendar_cannot_move_verified_bulletin_after_retrieval(tmp_path):
+    event = row()
+    now = datetime(2026, 1, 28, 20, tzinfo=UTC)
+    later_time = datetime(2026, 1, 28, 21, tzinfo=UTC)
+    with Store(tmp_path / "calendar.db") as db:
+        db.merge("fed", [event], now)
+        assert db.save_releases({event.id: bulletin(event.source_date)}, now) == 1
+        db.merge("fed", [event.model_copy(update={"scheduled_at": later_time})], now)
+        [confirmed] = db.read()
+    assert confirmed.scheduled_at == event.scheduled_at
+    assert confirmed.release_retrieved_at == now
+    assert confirmed.release == bulletin(event.source_date)

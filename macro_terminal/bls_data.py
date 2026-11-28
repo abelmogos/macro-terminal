@@ -3,7 +3,7 @@
 import logging
 import re
 from calendar import month_name
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable, Mapping
 from datetime import date, datetime, timedelta
 
 import requests
@@ -186,20 +186,31 @@ def parse_bls_release(raw: bytes, event: Event, url: str) -> ReleaseData:
     )
 
 
-def collect_bls(client: requests.Session, events: Iterable[Event]) -> dict[str, ReleaseData]:
+BulletinParser = Callable[[bytes, Event, str], ReleaseData]
+
+
+def collect_bls(
+    client: requests.Session, events: Iterable[Event],
+    *, extra_parsers: Mapping[str, tuple[str, BulletinParser]] | None = None,
+) -> dict[str, ReleaseData]:
+    parsers = {
+        **{key: (archive, parse_bls_release) for key, archive in ARCHIVES.items()},
+        **(extra_parsers or {}),
+    }
     results = {}
     last_failure = None
     for event in events:
-        archive = ARCHIVES.get(event.indicator)
-        if not archive:
+        adapter = parsers.get(event.indicator)
+        if adapter is None:
             continue
+        archive, parse = adapter
         url = f"https://www.bls.gov/news.release/archives/{archive}_{event.source_date:%m%d%Y}.htm"
         try:
             response = client.get(url, timeout=20)
             if response.status_code in {404, 410}:
                 continue
             response.raise_for_status()
-            results[event.id] = parse_bls_release(response.content, event, url)
+            results[event.id] = parse(response.content, event, url)
         except (requests.RequestException, ValueError) as exc:
             last_failure = exc
             LOG.warning("Could not read BLS release at %s: %s", url, exc)

@@ -67,6 +67,9 @@ class Store:
                 if existing and (existing.release or existing.status not in {"scheduled", "awaiting_release", "postponed"}):
                     if existing.release:
                         row = row.model_copy(update={"period": existing.release.period, "units": existing.units})
+                        if (row.scheduled_at and existing.release_retrieved_at
+                                and row.scheduled_at > existing.release_retrieved_at):
+                            row = row.model_copy(update={"scheduled_at": existing.scheduled_at})
                     row = row.model_copy(update={
                         field: getattr(existing, field)
                         for field in (

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T21:11:42.321490+00:00",
+  "generated_at": "2026-11-28T21:24:57.142193+00:00",
   "sources": {
-    "bea": "2026-11-28T21:11:41.360554+00:00",
-    "bls": "2026-11-28T21:11:40.616292+00:00",
-    "fed": "2026-11-28T21:11:42.307011+00:00"
+    "bea": "2026-11-28T21:24:25.088055+00:00",
+    "bls": "2026-11-28T21:24:24.537114+00:00",
+    "fed": "2026-11-28T21:24:26.038605+00:00"
   },
   "errors": [],
   "release_errors": [],
@@ -1354,6 +1354,80 @@
       "release_retrieved_at": "2026-11-28T01:49:32.369074Z"
     },
     {
+      "id": "jolts:946068e9-b0b9-417b-b65f-033b3065825e",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2025-01-07",
+      "scheduled_at": "2025-01-07T15:00:00Z",
+      "period": "November 2024",
+      "sequence": 0,
+      "status": "published",
+      "previous": 7744.0,
+      "revised": 7839.0,
+      "consensus": null,
+      "actual": 8098.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2025-01-07-64ec764fe1bd",
+      "release": {
+        "published_date": "2025-01-07",
+        "period": "November 2024",
+        "url": "https://www.bls.gov/news.release/archives/jolts_01072025.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 8098.0,
+            "previous": 7744.0,
+            "revised": 7839.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.8,
+            "previous": 4.7,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5269.0,
+            "previous": 5394.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5126.0,
+            "previous": 5306.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 3065.0,
+            "previous": 3283.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1765.0,
+            "previous": 1748.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "payrolls:3a09855e-d5c6-45b2-a74f-2429f44d0418",
       "indicator": "payrolls",
       "name": "Nonfarm Payrolls",
@@ -1433,6 +1507,80 @@
         ]
       },
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
+    },
+    {
+      "id": "ppi:b50a5dae-d0eb-4336-82a1-3340e52c526d",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2025-01-14",
+      "scheduled_at": "2025-01-14T13:30:00Z",
+      "period": "December 2024",
+      "sequence": 0,
+      "status": "published",
+      "previous": 0.4,
+      "revised": null,
+      "consensus": null,
+      "actual": 0.2,
+      "surprise": null,
+      "report_url": "#research/ppi-2025-01-14-fa59be598f2f",
+      "release": {
+        "published_date": "2025-01-14",
+        "period": "December 2024",
+        "url": "https://www.bls.gov/news.release/archives/ppi_01142025.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.2,
+            "previous": 0.4,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 3.3,
+            "previous": 3.0,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.1,
+            "previous": 0.1,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 3.3,
+            "previous": 3.5,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.6,
+            "previous": 0.7,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.0,
+            "previous": 0.3,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
     },
     {
       "id": "cpi:6f82e6b8-8b66-4da2-a29c-72643b3440bb",
@@ -1636,6 +1784,80 @@
       "release_retrieved_at": "2026-11-28T01:50:33.688170Z"
     },
     {
+      "id": "jolts:da9e7e6f-024a-4de1-bbeb-23238e1635a9",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2025-02-04",
+      "scheduled_at": "2025-02-04T15:00:00Z",
+      "period": "December 2024",
+      "sequence": 0,
+      "status": "published",
+      "previous": 8098.0,
+      "revised": 8156.0,
+      "consensus": null,
+      "actual": 7600.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2025-02-04-62491d0199e2",
+      "release": {
+        "published_date": "2025-02-04",
+        "period": "December 2024",
+        "url": "https://www.bls.gov/news.release/archives/jolts_02042025.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 7600.0,
+            "previous": 8098.0,
+            "revised": 8156.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.5,
+            "previous": 4.9,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5462.0,
+            "previous": 5373.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5269.0,
+            "previous": 5231.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 3197.0,
+            "previous": 3130.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1771.0,
+            "previous": 1800.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "payrolls:68643498-d873-4647-bff9-98b3c842680e",
       "indicator": "payrolls",
       "name": "Nonfarm Payrolls",
@@ -1775,6 +1997,80 @@
         ]
       },
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
+    },
+    {
+      "id": "ppi:1e742731-f402-4848-b990-80ea456380bd",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2025-02-13",
+      "scheduled_at": "2025-02-13T13:30:00Z",
+      "period": "January 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 0.5,
+      "revised": null,
+      "consensus": null,
+      "actual": 0.4,
+      "surprise": null,
+      "report_url": "#research/ppi-2025-02-13-bfa8292d4dcc",
+      "release": {
+        "published_date": "2025-02-13",
+        "period": "January 2025",
+        "url": "https://www.bls.gov/news.release/archives/ppi_02132025.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.4,
+            "previous": 0.5,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 3.5,
+            "previous": 3.5,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.3,
+            "previous": 0.4,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 3.4,
+            "previous": 3.5,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.6,
+            "previous": 0.5,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.3,
+            "previous": 0.5,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
     },
     {
       "id": "gdp:fc5ead18-4926-460a-ae67-b04cde0980a5",
@@ -1985,6 +2281,80 @@
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
     },
     {
+      "id": "jolts:6263d7b8-4d72-4bab-a458-cc7df51fbcf1",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2025-03-11",
+      "scheduled_at": "2025-03-11T14:00:00Z",
+      "period": "January 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 7600.0,
+      "revised": 7508.0,
+      "consensus": null,
+      "actual": 7740.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2025-03-11-df7eabae6d3e",
+      "release": {
+        "published_date": "2025-03-11",
+        "period": "January 2025",
+        "url": "https://www.bls.gov/news.release/archives/jolts_03112025.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 7740.0,
+            "previous": 7600.0,
+            "revised": 7508.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.6,
+            "previous": 4.5,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5393.0,
+            "previous": 5374.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5252.0,
+            "previous": 5082.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 3266.0,
+            "previous": 3095.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1635.0,
+            "previous": 1669.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "cpi:59d48516-e044-4386-a612-07c202004c88",
       "indicator": "cpi",
       "name": "Consumer Price Index",
@@ -2043,6 +2413,80 @@
         ]
       },
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
+    },
+    {
+      "id": "ppi:9b80b51c-82b8-4bc1-b9b7-7ec487956bd9",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2025-03-13",
+      "scheduled_at": "2025-03-13T12:30:00Z",
+      "period": "February 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 0.6,
+      "revised": null,
+      "consensus": null,
+      "actual": 0.0,
+      "surprise": null,
+      "report_url": "#research/ppi-2025-03-13-6ed15ae0c34f",
+      "release": {
+        "published_date": "2025-03-13",
+        "period": "February 2025",
+        "url": "https://www.bls.gov/news.release/archives/ppi_03132025.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.0,
+            "previous": 0.6,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 3.2,
+            "previous": 3.7,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.2,
+            "previous": 0.3,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 3.3,
+            "previous": 3.4,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.3,
+            "previous": 0.6,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": -0.2,
+            "previous": 0.6,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
     },
     {
       "id": "fomc:2025-03-18",
@@ -2242,6 +2686,80 @@
       "release_retrieved_at": "2026-11-28T01:50:33.688170Z"
     },
     {
+      "id": "jolts:fd10ed33-734a-4c95-8026-d6060aeeb03a",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2025-04-01",
+      "scheduled_at": "2025-04-01T14:00:00Z",
+      "period": "February 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 7740.0,
+      "revised": 7762.0,
+      "consensus": null,
+      "actual": 7568.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2025-04-01-66f9c125f0c1",
+      "release": {
+        "published_date": "2025-04-01",
+        "period": "February 2025",
+        "url": "https://www.bls.gov/news.release/archives/jolts_04012025.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 7568.0,
+            "previous": 7740.0,
+            "revised": 7762.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.5,
+            "previous": 4.7,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5396.0,
+            "previous": 5371.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5261.0,
+            "previous": 5272.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 3195.0,
+            "previous": 3256.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1790.0,
+            "previous": 1674.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "payrolls:3cad2249-ae83-47cd-8836-baa56252e778",
       "indicator": "payrolls",
       "name": "Nonfarm Payrolls",
@@ -2381,6 +2899,154 @@
         ]
       },
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
+    },
+    {
+      "id": "ppi:62358080-3e02-4101-bf53-ccee01117800",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2025-04-11",
+      "scheduled_at": "2025-04-11T12:30:00Z",
+      "period": "March 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 0.1,
+      "revised": null,
+      "consensus": null,
+      "actual": -0.4,
+      "surprise": null,
+      "report_url": "#research/ppi-2025-04-11-9bffab90e5be",
+      "release": {
+        "published_date": "2025-04-11",
+        "period": "March 2025",
+        "url": "https://www.bls.gov/news.release/archives/ppi_04112025.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": -0.4,
+            "previous": 0.1,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 2.7,
+            "previous": 3.2,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.1,
+            "previous": 0.4,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 3.4,
+            "previous": 3.5,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": -0.9,
+            "previous": 0.3,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": -0.2,
+            "previous": 0.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
+      "id": "jolts:cb197ab0-e07f-48d9-8441-7124c5672863",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2025-04-29",
+      "scheduled_at": "2025-04-29T14:00:00Z",
+      "period": "March 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 7568.0,
+      "revised": 7480.0,
+      "consensus": null,
+      "actual": 7192.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2025-04-29-2b761d0b02a6",
+      "release": {
+        "published_date": "2025-04-29",
+        "period": "March 2025",
+        "url": "https://www.bls.gov/news.release/archives/jolts_04292025.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 7192.0,
+            "previous": 7568.0,
+            "revised": 7480.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.3,
+            "previous": 4.5,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5411.0,
+            "previous": 5370.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5137.0,
+            "previous": 5316.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 3332.0,
+            "previous": 3250.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1558.0,
+            "previous": 1780.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
     },
     {
       "id": "gdp:2c835975-8b42-4e41-804b-d0b43b8555f6",
@@ -2721,6 +3387,80 @@
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
     },
     {
+      "id": "ppi:e751c4ff-78a2-4e7f-a9a3-bc49a52b8bfe",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2025-05-15",
+      "scheduled_at": "2025-05-15T12:30:00Z",
+      "period": "April 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 0.0,
+      "revised": null,
+      "consensus": null,
+      "actual": -0.5,
+      "surprise": null,
+      "report_url": "#research/ppi-2025-05-15-87b44326803d",
+      "release": {
+        "published_date": "2025-05-15",
+        "period": "April 2025",
+        "url": "https://www.bls.gov/news.release/archives/ppi_05152025.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": -0.5,
+            "previous": 0.0,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 2.4,
+            "previous": 3.4,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": -0.1,
+            "previous": 0.2,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 2.9,
+            "previous": 3.5,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.0,
+            "previous": -0.9,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": -0.7,
+            "previous": 0.4,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "gdp:3c8555eb-2f3e-425e-833e-9edac5816bd0",
       "indicator": "gdp",
       "name": "Gross Domestic Product",
@@ -2883,6 +3623,80 @@
       "release_retrieved_at": "2026-11-28T01:50:33.688170Z"
     },
     {
+      "id": "jolts:a084c851-8fb2-42af-ad7e-0564c2166551",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2025-06-03",
+      "scheduled_at": "2025-06-03T14:00:00Z",
+      "period": "April 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 7192.0,
+      "revised": 7200.0,
+      "consensus": null,
+      "actual": 7391.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2025-06-03-024b41f6ef46",
+      "release": {
+        "published_date": "2025-06-03",
+        "period": "April 2025",
+        "url": "https://www.bls.gov/news.release/archives/jolts_06032025.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 7391.0,
+            "previous": 7192.0,
+            "revised": 7200.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.4,
+            "previous": 4.3,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5573.0,
+            "previous": 5404.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5288.0,
+            "previous": 5183.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 3194.0,
+            "previous": 3344.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1786.0,
+            "previous": 1590.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "payrolls:fb505fcf-ca7d-4794-b90d-c09285750652",
       "indicator": "payrolls",
       "name": "Nonfarm Payrolls",
@@ -3022,6 +3836,80 @@
         ]
       },
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
+    },
+    {
+      "id": "ppi:b347db3a-5a98-485a-a6c9-6b00519f336d",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2025-06-12",
+      "scheduled_at": "2025-06-12T12:30:00Z",
+      "period": "May 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": -0.2,
+      "revised": null,
+      "consensus": null,
+      "actual": 0.1,
+      "surprise": null,
+      "report_url": "#research/ppi-2025-06-12-3495f07ba64b",
+      "release": {
+        "published_date": "2025-06-12",
+        "period": "May 2025",
+        "url": "https://www.bls.gov/news.release/archives/ppi_06122025.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.1,
+            "previous": -0.2,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 2.6,
+            "previous": 2.5,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.1,
+            "previous": -0.1,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 2.7,
+            "previous": 2.9,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.2,
+            "previous": 0.1,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.1,
+            "previous": -0.4,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
     },
     {
       "id": "fomc:2025-06-17",
@@ -3228,6 +4116,80 @@
       "release_retrieved_at": "2026-11-28T01:50:33.688170Z"
     },
     {
+      "id": "jolts:b8ae66c9-4594-456e-8d22-a470289ccc27",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2025-07-01",
+      "scheduled_at": "2025-07-01T14:00:00Z",
+      "period": "May 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 7391.0,
+      "revised": 7395.0,
+      "consensus": null,
+      "actual": 7769.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2025-07-01-6e52cf1c86fe",
+      "release": {
+        "published_date": "2025-07-01",
+        "period": "May 2025",
+        "url": "https://www.bls.gov/news.release/archives/jolts_07012025.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 7769.0,
+            "previous": 7391.0,
+            "revised": 7395.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.6,
+            "previous": 4.4,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5503.0,
+            "previous": 5615.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5242.0,
+            "previous": 5313.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 3293.0,
+            "previous": 3215.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1601.0,
+            "previous": 1789.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "payrolls:7d36662a-e652-4966-a432-df5d287cac50",
       "indicator": "payrolls",
       "name": "Nonfarm Payrolls",
@@ -3367,6 +4329,154 @@
         ]
       },
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
+    },
+    {
+      "id": "ppi:eba09448-0a16-4a46-aaa5-a6b4f19f99ab",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2025-07-16",
+      "scheduled_at": "2025-07-16T12:30:00Z",
+      "period": "June 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 0.3,
+      "revised": null,
+      "consensus": null,
+      "actual": 0.0,
+      "surprise": null,
+      "report_url": "#research/ppi-2025-07-16-2fd286eaddc8",
+      "release": {
+        "published_date": "2025-07-16",
+        "period": "June 2025",
+        "url": "https://www.bls.gov/news.release/archives/ppi_07162025.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.0,
+            "previous": 0.3,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 2.3,
+            "previous": 2.7,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.0,
+            "previous": 0.1,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 2.5,
+            "previous": 2.8,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.3,
+            "previous": 0.1,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": -0.1,
+            "previous": 0.4,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
+      "id": "jolts:59a32117-a10e-47d5-bc6f-0c8c56b0c2b1",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2025-07-29",
+      "scheduled_at": "2025-07-29T14:00:00Z",
+      "period": "June 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 7769.0,
+      "revised": 7712.0,
+      "consensus": null,
+      "actual": 7437.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2025-07-29-c65346a950b4",
+      "release": {
+        "published_date": "2025-07-29",
+        "period": "June 2025",
+        "url": "https://www.bls.gov/news.release/archives/jolts_07292025.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 7437.0,
+            "previous": 7769.0,
+            "revised": 7712.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.4,
+            "previous": 4.6,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5204.0,
+            "previous": 5465.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5060.0,
+            "previous": 5213.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 3142.0,
+            "previous": 3270.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1604.0,
+            "previous": 1611.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
     },
     {
       "id": "fomc:2025-07-29",
@@ -3707,6 +4817,80 @@
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
     },
     {
+      "id": "ppi:6144a127-39b1-4ce2-9004-780834bdc001",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2025-08-14",
+      "scheduled_at": "2025-08-14T12:30:00Z",
+      "period": "July 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 0.0,
+      "revised": null,
+      "consensus": null,
+      "actual": 0.9,
+      "surprise": null,
+      "report_url": "#research/ppi-2025-08-14-1dabbbdabcd4",
+      "release": {
+        "published_date": "2025-08-14",
+        "period": "July 2025",
+        "url": "https://www.bls.gov/news.release/archives/ppi_08142025.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.9,
+            "previous": 0.0,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 3.3,
+            "previous": 2.4,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.6,
+            "previous": 0.0,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 2.8,
+            "previous": 2.5,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.7,
+            "previous": 0.3,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 1.1,
+            "previous": -0.1,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "gdp:12dce614-31b5-44ae-96df-1b2fb2ccacda",
       "indicator": "gdp",
       "name": "Gross Domestic Product",
@@ -3869,6 +5053,80 @@
       "release_retrieved_at": "2026-11-28T01:48:43.944463Z"
     },
     {
+      "id": "jolts:c9a0f2cd-4ca6-4db7-88d0-e644fc701f5a",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2025-09-03",
+      "scheduled_at": "2025-09-03T14:00:00Z",
+      "period": "July 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 7437.0,
+      "revised": 7357.0,
+      "consensus": null,
+      "actual": 7181.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2025-09-03-413d64b7f1d5",
+      "release": {
+        "published_date": "2025-09-03",
+        "period": "July 2025",
+        "url": "https://www.bls.gov/news.release/archives/jolts_09032025.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 7181.0,
+            "previous": 7437.0,
+            "revised": 7357.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.3,
+            "previous": 4.4,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5308.0,
+            "previous": 5267.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5289.0,
+            "previous": 5341.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 3208.0,
+            "previous": 3209.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1808.0,
+            "previous": 1796.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "payrolls:d67c2415-34d2-4e5e-93da-f04ab30617ee",
       "indicator": "payrolls",
       "name": "Nonfarm Payrolls",
@@ -3948,6 +5206,80 @@
         ]
       },
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
+    },
+    {
+      "id": "ppi:6588d508-2106-4243-ae17-b75db13aa893",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2025-09-10",
+      "scheduled_at": "2025-09-10T12:30:00Z",
+      "period": "August 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 0.7,
+      "revised": null,
+      "consensus": null,
+      "actual": -0.1,
+      "surprise": null,
+      "report_url": "#research/ppi-2025-09-10-f28c8d80c73b",
+      "release": {
+        "published_date": "2025-09-10",
+        "period": "August 2025",
+        "url": "https://www.bls.gov/news.release/archives/ppi_09102025.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": -0.1,
+            "previous": 0.7,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 2.6,
+            "previous": 3.1,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.3,
+            "previous": 0.6,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 2.8,
+            "previous": 2.7,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.1,
+            "previous": 0.6,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": -0.2,
+            "previous": 0.7,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
     },
     {
       "id": "cpi:326a2990-4c7a-4947-b653-32c918ad25f5",
@@ -4214,6 +5546,80 @@
       "release_retrieved_at": "2026-11-28T01:48:43.944463Z"
     },
     {
+      "id": "jolts:55911298-add8-428b-9646-3f42492f1850",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2025-09-30",
+      "scheduled_at": "2025-09-30T14:00:00Z",
+      "period": "August 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 7181.0,
+      "revised": 7208.0,
+      "consensus": null,
+      "actual": 7227.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2025-09-30-69108c75c4af",
+      "release": {
+        "published_date": "2025-09-30",
+        "period": "August 2025",
+        "url": "https://www.bls.gov/news.release/archives/jolts_09302025.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 7227.0,
+            "previous": 7181.0,
+            "revised": 7208.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.3,
+            "previous": 4.3,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5126.0,
+            "previous": 5240.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5111.0,
+            "previous": 5221.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 3091.0,
+            "previous": 3166.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1725.0,
+            "previous": 1787.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "cpi:f5666a27-db34-45bc-80f0-420ce7683f2b",
       "indicator": "cpi",
       "name": "Consumer Price Index",
@@ -4397,6 +5803,80 @@
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
     },
     {
+      "id": "ppi:3238e2d0-e759-4aaf-8748-65a98156fc82",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2025-11-25",
+      "scheduled_at": "2025-11-25T13:30:00Z",
+      "period": "September 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": -0.1,
+      "revised": null,
+      "consensus": null,
+      "actual": 0.3,
+      "surprise": null,
+      "report_url": "#research/ppi-2025-11-25-7754099e3b7d",
+      "release": {
+        "published_date": "2025-11-25",
+        "period": "September 2025",
+        "url": "https://www.bls.gov/news.release/archives/ppi_11252025.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.3,
+            "previous": -0.1,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 2.7,
+            "previous": 2.7,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.1,
+            "previous": 0.3,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 2.9,
+            "previous": 2.9,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.9,
+            "previous": 0.2,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.0,
+            "previous": -0.3,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "pce:4a8651f1-c712-4649-8b6b-44b213633ae0",
       "indicator": "pce",
       "name": "PCE Price Index",
@@ -4476,6 +5956,80 @@
         ]
       },
       "release_retrieved_at": "2026-11-28T01:48:43.944463Z"
+    },
+    {
+      "id": "jolts:b5088c1f-d715-433c-91e3-d3aa5ef33aa0",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2025-12-09",
+      "scheduled_at": "2025-12-09T15:00:00Z",
+      "period": "October 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 7658.0,
+      "revised": null,
+      "consensus": null,
+      "actual": 7670.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2025-12-09-eb94f68c8971",
+      "release": {
+        "published_date": "2025-12-09",
+        "period": "October 2025",
+        "url": "https://www.bls.gov/news.release/archives/jolts_12092025.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 7670.0,
+            "previous": 7658.0,
+            "revised": null
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.6,
+            "previous": 4.6,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5149.0,
+            "previous": 5367.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5050.0,
+            "previous": 5264.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 2941.0,
+            "previous": 3128.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1854.0,
+            "previous": 1781.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
     },
     {
       "id": "fomc:2025-12-09",
@@ -4728,6 +6282,80 @@
       "release_retrieved_at": "2026-11-28T01:48:43.944463Z"
     },
     {
+      "id": "jolts:1db7ef68-30ad-44c6-943a-be4987021af1",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2026-01-07",
+      "scheduled_at": "2026-01-07T15:00:00Z",
+      "period": "November 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 7670.0,
+      "revised": 7449.0,
+      "consensus": null,
+      "actual": 7146.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2026-01-07-afb04081098b",
+      "release": {
+        "published_date": "2026-01-07",
+        "period": "November 2025",
+        "url": "https://www.bls.gov/news.release/archives/jolts_01072026.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 7146.0,
+            "previous": 7670.0,
+            "revised": 7449.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.3,
+            "previous": 4.5,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5115.0,
+            "previous": 5368.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5080.0,
+            "previous": 5069.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 3161.0,
+            "previous": 2973.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1687.0,
+            "previous": 1850.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "payrolls:7c88ae35-a2f2-4df6-ae5e-33e6bab7c345",
       "indicator": "payrolls",
       "name": "Nonfarm Payrolls",
@@ -4867,6 +6495,80 @@
         ]
       },
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
+    },
+    {
+      "id": "ppi:e5bd7943-76fc-474a-96d7-6115f1abe775",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2026-01-14",
+      "scheduled_at": "2026-01-14T13:30:00Z",
+      "period": "November 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 0.1,
+      "revised": null,
+      "consensus": null,
+      "actual": 0.2,
+      "surprise": null,
+      "report_url": "#research/ppi-2026-01-14-cf079f7026f7",
+      "release": {
+        "published_date": "2026-01-14",
+        "period": "November 2025",
+        "url": "https://www.bls.gov/news.release/archives/ppi_01142026.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.2,
+            "previous": 0.1,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 3.0,
+            "previous": 2.8,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.2,
+            "previous": 0.7,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 3.5,
+            "previous": 3.4,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.9,
+            "previous": -0.4,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.0,
+            "previous": 0.3,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
     },
     {
       "id": "gdp:2757488a-8cdc-4c45-a5ad-672c965745f0",
@@ -5057,6 +6759,154 @@
         ]
       },
       "release_retrieved_at": "2026-11-28T01:49:32.369074Z"
+    },
+    {
+      "id": "ppi:5d64da11-01de-449b-a582-64f5940d01af",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2026-01-30",
+      "scheduled_at": "2026-01-30T13:30:00Z",
+      "period": "December 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 0.2,
+      "revised": null,
+      "consensus": null,
+      "actual": 0.5,
+      "surprise": null,
+      "report_url": "#research/ppi-2026-01-30-4a86c1f5e2c5",
+      "release": {
+        "published_date": "2026-01-30",
+        "period": "December 2025",
+        "url": "https://www.bls.gov/news.release/archives/ppi_01302026.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.5,
+            "previous": 0.2,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 3.0,
+            "previous": 3.0,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.4,
+            "previous": 0.2,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 3.5,
+            "previous": 3.5,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.0,
+            "previous": 0.8,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.7,
+            "previous": 0.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
+      "id": "jolts:2cfe3de0-0c95-416e-8f94-0076883cf935",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2026-02-05",
+      "scheduled_at": "2026-02-05T15:00:00Z",
+      "period": "December 2025",
+      "sequence": 0,
+      "status": "published",
+      "previous": 7146.0,
+      "revised": 6928.0,
+      "consensus": null,
+      "actual": 6542.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2026-02-05-e84514752cea",
+      "release": {
+        "published_date": "2026-02-05",
+        "period": "December 2025",
+        "url": "https://www.bls.gov/news.release/archives/jolts_02052026.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 6542.0,
+            "previous": 7146.0,
+            "revised": 6928.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 3.9,
+            "previous": 4.2,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5293.0,
+            "previous": 5121.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5251.0,
+            "previous": 5144.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 3204.0,
+            "previous": 3193.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1762.0,
+            "previous": 1701.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
     },
     {
       "id": "payrolls:2768ae00-e2fe-4f34-8eda-0482d4af9e6d",
@@ -5355,6 +7205,80 @@
       "release_retrieved_at": "2026-11-28T01:48:43.944463Z"
     },
     {
+      "id": "ppi:000bd0fd-3899-4f94-87e4-e344e3e90dd9",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2026-02-27",
+      "scheduled_at": "2026-02-27T13:30:00Z",
+      "period": "January 2026",
+      "sequence": 0,
+      "status": "published",
+      "previous": 0.4,
+      "revised": null,
+      "consensus": null,
+      "actual": 0.5,
+      "surprise": null,
+      "report_url": "#research/ppi-2026-02-27-b5b905e050cc",
+      "release": {
+        "published_date": "2026-02-27",
+        "period": "January 2026",
+        "url": "https://www.bls.gov/news.release/archives/ppi_02272026.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.5,
+            "previous": 0.4,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 2.9,
+            "previous": 3.0,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.3,
+            "previous": 0.3,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 3.4,
+            "previous": 3.5,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": -0.3,
+            "previous": -0.1,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.8,
+            "previous": 0.7,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "payrolls:71859a51-9240-4810-80c4-12e385df6ce0",
       "indicator": "payrolls",
       "name": "Nonfarm Payrolls",
@@ -5651,6 +7575,80 @@
       "release_retrieved_at": "2026-11-28T01:48:43.944463Z"
     },
     {
+      "id": "jolts:acb2b3c9-c663-40e3-9c6a-98a35f6f48fe",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2026-03-13",
+      "scheduled_at": "2026-03-13T14:00:00Z",
+      "period": "January 2026",
+      "sequence": 0,
+      "status": "published",
+      "previous": 6542.0,
+      "revised": 6550.0,
+      "consensus": null,
+      "actual": 6946.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2026-03-13-cd7bd5386a2f",
+      "release": {
+        "published_date": "2026-03-13",
+        "period": "January 2026",
+        "url": "https://www.bls.gov/news.release/archives/jolts_03132026.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 6946.0,
+            "previous": 6542.0,
+            "revised": 6550.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.2,
+            "previous": 4.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5294.0,
+            "previous": 5272.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5105.0,
+            "previous": 5203.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 3137.0,
+            "previous": 3225.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1631.0,
+            "previous": 1666.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "fomc:2026-03-17",
       "indicator": "fomc",
       "name": "FOMC Decision",
@@ -5691,6 +7689,154 @@
         ]
       },
       "release_retrieved_at": "2026-11-28T01:49:32.369074Z"
+    },
+    {
+      "id": "ppi:ef09b1db-3039-4005-8dc8-ea5d3c80585c",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2026-03-18",
+      "scheduled_at": "2026-03-18T12:30:00Z",
+      "period": "February 2026",
+      "sequence": 0,
+      "status": "published",
+      "previous": 0.5,
+      "revised": null,
+      "consensus": null,
+      "actual": 0.7,
+      "surprise": null,
+      "report_url": "#research/ppi-2026-03-18-cd65e42bd2d2",
+      "release": {
+        "published_date": "2026-03-18",
+        "period": "February 2026",
+        "url": "https://www.bls.gov/news.release/archives/ppi_03182026.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.7,
+            "previous": 0.5,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 3.4,
+            "previous": 2.9,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.5,
+            "previous": 0.4,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 3.5,
+            "previous": 3.4,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 1.1,
+            "previous": -0.2,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.5,
+            "previous": 0.8,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
+      "id": "jolts:a9bd6b94-ee74-4c44-b26d-92ed9760471a",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2026-03-31",
+      "scheduled_at": "2026-03-31T14:00:00Z",
+      "period": "February 2026",
+      "sequence": 0,
+      "status": "published",
+      "previous": 6946.0,
+      "revised": 7240.0,
+      "consensus": null,
+      "actual": 6882.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2026-03-31-c784ed344ae5",
+      "release": {
+        "published_date": "2026-03-31",
+        "period": "February 2026",
+        "url": "https://www.bls.gov/news.release/archives/jolts_03312026.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 6882.0,
+            "previous": 6946.0,
+            "revised": 7240.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.2,
+            "previous": 4.4,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 4849.0,
+            "previous": 5347.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 4971.0,
+            "previous": 5144.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 2974.0,
+            "previous": 3131.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1721.0,
+            "previous": 1660.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
     },
     {
       "id": "payrolls:ac22d520-b0cf-4082-8cd5-990dde53bac0",
@@ -5996,6 +8142,80 @@
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
     },
     {
+      "id": "ppi:1a3f7021-120d-4fab-a158-ec503b0a5758",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2026-04-14",
+      "scheduled_at": "2026-04-14T12:30:00Z",
+      "period": "March 2026",
+      "sequence": 0,
+      "status": "published",
+      "previous": 0.5,
+      "revised": null,
+      "consensus": null,
+      "actual": 0.5,
+      "surprise": null,
+      "report_url": "#research/ppi-2026-04-14-ce733864081a",
+      "release": {
+        "published_date": "2026-04-14",
+        "period": "March 2026",
+        "url": "https://www.bls.gov/news.release/archives/ppi_04142026.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.5,
+            "previous": 0.5,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 4.0,
+            "previous": 3.4,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.2,
+            "previous": 0.5,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 3.6,
+            "previous": 3.5,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 1.6,
+            "previous": 1.0,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.0,
+            "previous": 0.3,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "fomc:2026-04-28",
       "indicator": "fomc",
       "name": "FOMC Decision",
@@ -6193,6 +8413,80 @@
       "release_retrieved_at": "2026-11-28T01:48:43.944463Z"
     },
     {
+      "id": "jolts:58cb6c68-8f44-443d-ab90-50d00b7ba49d",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2026-05-05",
+      "scheduled_at": "2026-05-05T14:00:00Z",
+      "period": "March 2026",
+      "sequence": 0,
+      "status": "published",
+      "previous": 6882.0,
+      "revised": 6922.0,
+      "consensus": null,
+      "actual": 6866.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2026-05-05-05bf0a4a2432",
+      "release": {
+        "published_date": "2026-05-05",
+        "period": "March 2026",
+        "url": "https://www.bls.gov/news.release/archives/jolts_05052026.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 6866.0,
+            "previous": 6882.0,
+            "revised": 6922.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.1,
+            "previous": 4.2,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5554.0,
+            "previous": 4899.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5378.0,
+            "previous": 5022.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 3171.0,
+            "previous": 3046.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1867.0,
+            "previous": 1714.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "payrolls:d4f979a0-0e2d-4ac7-95ff-5170682edb7b",
       "indicator": "payrolls",
       "name": "Nonfarm Payrolls",
@@ -6332,6 +8626,80 @@
         ]
       },
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
+    },
+    {
+      "id": "ppi:0b995b88-ea81-48f0-a798-7f21ce71e56e",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2026-05-13",
+      "scheduled_at": "2026-05-13T12:30:00Z",
+      "period": "April 2026",
+      "sequence": 0,
+      "status": "published",
+      "previous": 0.7,
+      "revised": null,
+      "consensus": null,
+      "actual": 1.4,
+      "surprise": null,
+      "report_url": "#research/ppi-2026-05-13-39b6c559d1ec",
+      "release": {
+        "published_date": "2026-05-13",
+        "period": "April 2026",
+        "url": "https://www.bls.gov/news.release/archives/ppi_05132026.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 1.4,
+            "previous": 0.7,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 6.0,
+            "previous": 4.3,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.6,
+            "previous": 0.2,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 4.4,
+            "previous": 3.7,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 2.0,
+            "previous": 1.9,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 1.2,
+            "previous": 0.2,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
     },
     {
       "id": "gdp:52923702-195a-46ef-ab53-9dca9cb77ae7",
@@ -6496,6 +8864,80 @@
       "release_retrieved_at": "2026-11-28T01:48:43.944463Z"
     },
     {
+      "id": "jolts:06bdf7a7-bed5-46bb-9930-96e840ea1ce1",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2026-06-02",
+      "scheduled_at": "2026-06-02T14:00:00Z",
+      "period": "April 2026",
+      "sequence": 0,
+      "status": "published",
+      "previous": 6866.0,
+      "revised": 6887.0,
+      "consensus": null,
+      "actual": 7618.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2026-06-02-f4fd9c45ec29",
+      "release": {
+        "published_date": "2026-06-02",
+        "period": "April 2026",
+        "url": "https://www.bls.gov/news.release/archives/jolts_06022026.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 7618.0,
+            "previous": 6866.0,
+            "revised": 6887.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.6,
+            "previous": 4.2,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5116.0,
+            "previous": 5535.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 4978.0,
+            "previous": 5377.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 2977.0,
+            "previous": 3160.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1692.0,
+            "previous": 1884.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "payrolls:bbcefc9f-7fa8-45a3-8451-916c05df07c3",
       "indicator": "payrolls",
       "name": "Nonfarm Payrolls",
@@ -6635,6 +9077,80 @@
         ]
       },
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
+    },
+    {
+      "id": "ppi:9a7740eb-f049-4321-abd4-ddd1d76531e5",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2026-06-11",
+      "scheduled_at": "2026-06-11T12:30:00Z",
+      "period": "May 2026",
+      "sequence": 0,
+      "status": "published",
+      "previous": 1.1,
+      "revised": null,
+      "consensus": null,
+      "actual": 1.1,
+      "surprise": null,
+      "report_url": "#research/ppi-2026-06-11-d86db7508538",
+      "release": {
+        "published_date": "2026-06-11",
+        "period": "May 2026",
+        "url": "https://www.bls.gov/news.release/archives/ppi_06112026.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 1.1,
+            "previous": 1.1,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 6.5,
+            "previous": 5.7,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.8,
+            "previous": 0.5,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 5.1,
+            "previous": 4.4,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 2.8,
+            "previous": 1.9,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.3,
+            "previous": 0.7,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
     },
     {
       "id": "fomc:2026-06-16",
@@ -6841,6 +9357,80 @@
       "release_retrieved_at": "2026-11-28T01:48:43.944463Z"
     },
     {
+      "id": "jolts:09b23c81-b535-449a-b8b5-9226aee382f9",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2026-06-30",
+      "scheduled_at": "2026-06-30T14:00:00Z",
+      "period": "May 2026",
+      "sequence": 0,
+      "status": "published",
+      "previous": 7618.0,
+      "revised": 7585.0,
+      "consensus": null,
+      "actual": 7594.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2026-06-30-5387ff1e90dd",
+      "release": {
+        "published_date": "2026-06-30",
+        "period": "May 2026",
+        "url": "https://www.bls.gov/news.release/archives/jolts_06302026.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 7594.0,
+            "previous": 7618.0,
+            "revised": 7585.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.6,
+            "previous": 4.6,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5170.0,
+            "previous": 5215.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5101.0,
+            "previous": 5038.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 3065.0,
+            "previous": 3043.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1708.0,
+            "previous": 1667.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "payrolls:e61f0232-37b0-4648-942f-e42538849ac3",
       "indicator": "payrolls",
       "name": "Nonfarm Payrolls",
@@ -6980,6 +9570,80 @@
         ]
       },
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
+    },
+    {
+      "id": "ppi:2902b347-8f32-49c8-bd23-7b0eb7813d1d",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2026-07-15",
+      "scheduled_at": "2026-07-15T12:30:00Z",
+      "period": "June 2026",
+      "sequence": 0,
+      "status": "published",
+      "previous": 0.6,
+      "revised": null,
+      "consensus": null,
+      "actual": -0.3,
+      "surprise": null,
+      "report_url": "#research/ppi-2026-07-15-4b9deaccd568",
+      "release": {
+        "published_date": "2026-07-15",
+        "period": "June 2026",
+        "url": "https://www.bls.gov/news.release/archives/ppi_07152026.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": -0.3,
+            "previous": 0.6,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 5.5,
+            "previous": 6.0,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.1,
+            "previous": 0.8,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 5.1,
+            "previous": 5.1,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": -1.4,
+            "previous": 2.3,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.2,
+            "previous": -0.1,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
     },
     {
       "id": "fomc:2026-07-28",
@@ -7179,6 +9843,80 @@
       "release_retrieved_at": "2026-11-28T01:48:43.944463Z"
     },
     {
+      "id": "jolts:21711381-2abf-4cc2-ae80-6c37acee93f5",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2026-08-04",
+      "scheduled_at": "2026-08-04T14:00:00Z",
+      "period": "June 2026",
+      "sequence": 0,
+      "status": "published",
+      "previous": 7594.0,
+      "revised": 7537.0,
+      "consensus": null,
+      "actual": 7359.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2026-08-04-3de8e984087a",
+      "release": {
+        "published_date": "2026-08-04",
+        "period": "June 2026",
+        "url": "https://www.bls.gov/news.release/archives/jolts_08042026.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 7359.0,
+            "previous": 7594.0,
+            "revised": 7537.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.4,
+            "previous": 4.5,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5348.0,
+            "previous": 5252.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5351.0,
+            "previous": 5260.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 3232.0,
+            "previous": 3153.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1766.0,
+            "previous": 1761.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "payrolls:93d74a64-1477-4579-b110-b4981fb17f32",
       "indicator": "payrolls",
       "name": "Nonfarm Payrolls",
@@ -7318,6 +10056,80 @@
         ]
       },
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
+    },
+    {
+      "id": "ppi:f7d71d69-bfb8-4c58-a9a5-0cf5b8d1f0fd",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2026-08-13",
+      "scheduled_at": "2026-08-13T12:30:00Z",
+      "period": "July 2026",
+      "sequence": 0,
+      "status": "published",
+      "previous": -0.1,
+      "revised": null,
+      "consensus": null,
+      "actual": 0.0,
+      "surprise": null,
+      "report_url": "#research/ppi-2026-08-13-e10f073db290",
+      "release": {
+        "published_date": "2026-08-13",
+        "period": "July 2026",
+        "url": "https://www.bls.gov/news.release/archives/ppi_08132026.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.0,
+            "previous": -0.1,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 4.7,
+            "previous": 5.5,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.4,
+            "previous": 0.1,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 4.7,
+            "previous": 5.0,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": -0.7,
+            "previous": -1.4,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.2,
+            "previous": 0.5,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
     },
     {
       "id": "gdp:84d38d69-e462-4dc2-8f9b-636779fcced5",
@@ -7482,6 +10294,80 @@
       "release_retrieved_at": "2026-11-28T01:48:43.944463Z"
     },
     {
+      "id": "jolts:6e84e4f7-fcbb-432e-923b-faddd9b12359",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2026-09-01",
+      "scheduled_at": "2026-09-01T14:00:00Z",
+      "period": "July 2026",
+      "sequence": 0,
+      "status": "published",
+      "previous": 7359.0,
+      "revised": 7182.0,
+      "consensus": null,
+      "actual": 7271.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2026-09-01-fa6a58425150",
+      "release": {
+        "published_date": "2026-09-01",
+        "period": "July 2026",
+        "url": "https://www.bls.gov/news.release/archives/jolts_09012026.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 7271.0,
+            "previous": 7359.0,
+            "revised": 7182.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.4,
+            "previous": 4.3,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5054.0,
+            "previous": 5332.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5072.0,
+            "previous": 5337.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 3056.0,
+            "previous": 3213.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1666.0,
+            "previous": 1785.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "payrolls:1c7576d6-e1c9-43d1-8b9b-b77055fb9e82",
       "indicator": "payrolls",
       "name": "Nonfarm Payrolls",
@@ -7561,6 +10447,80 @@
         ]
       },
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
+    },
+    {
+      "id": "ppi:a7af97b6-948d-4235-9a1c-7d961818b90a",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2026-09-10",
+      "scheduled_at": "2026-09-10T12:30:00Z",
+      "period": "August 2026",
+      "sequence": 0,
+      "status": "published",
+      "previous": 0.1,
+      "revised": null,
+      "consensus": null,
+      "actual": 0.4,
+      "surprise": null,
+      "report_url": "#research/ppi-2026-09-10-d46966770551",
+      "release": {
+        "published_date": "2026-09-10",
+        "period": "August 2026",
+        "url": "https://www.bls.gov/news.release/archives/ppi_09102026.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.4,
+            "previous": 0.1,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 5.4,
+            "previous": 4.8,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.3,
+            "previous": 0.4,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 4.7,
+            "previous": 4.7,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 1.1,
+            "previous": -0.4,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.1,
+            "previous": 0.2,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
     },
     {
       "id": "cpi:fe9a4ba6-c2ef-44bc-b859-985ffee9a2d8",
@@ -7663,6 +10623,80 @@
         ]
       },
       "release_retrieved_at": "2026-11-28T01:49:32.369074Z"
+    },
+    {
+      "id": "jolts:45aff633-36ac-4279-b455-92488fd7199c",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2026-09-29",
+      "scheduled_at": "2026-09-29T14:00:00Z",
+      "period": "August 2026",
+      "sequence": 0,
+      "status": "published",
+      "previous": 7271.0,
+      "revised": 7335.0,
+      "consensus": null,
+      "actual": 7079.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2026-09-29-1b963f0a95cc",
+      "release": {
+        "published_date": "2026-09-29",
+        "period": "August 2026",
+        "url": "https://www.bls.gov/news.release/archives/jolts_09292026.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 7079.0,
+            "previous": 7271.0,
+            "revised": 7335.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.3,
+            "previous": 4.4,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5192.0,
+            "previous": 5146.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5070.0,
+            "previous": 5128.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 3066.0,
+            "previous": 3089.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1641.0,
+            "previous": 1702.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
     },
     {
       "id": "gdp:1e85b6fb-a00d-4e0e-85dc-b2bde99e580f",
@@ -7968,6 +11002,80 @@
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
     },
     {
+      "id": "ppi:03948fcf-4437-4e00-9077-3d6e372ebae4",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2026-10-15",
+      "scheduled_at": "2026-10-15T12:30:00Z",
+      "period": "September 2026",
+      "sequence": 0,
+      "status": "published",
+      "previous": 0.5,
+      "revised": null,
+      "consensus": null,
+      "actual": 1.3,
+      "surprise": null,
+      "report_url": "#research/ppi-2026-10-15-11b82e43b5cc",
+      "release": {
+        "published_date": "2026-10-15",
+        "period": "September 2026",
+        "url": "https://www.bls.gov/news.release/archives/ppi_10152026.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 1.3,
+            "previous": 0.5,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 6.3,
+            "previous": 5.6,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.5,
+            "previous": 0.3,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 5.0,
+            "previous": 4.8,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 2.6,
+            "previous": 1.1,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.8,
+            "previous": 0.2,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "fomc:2026-10-27",
       "indicator": "fomc",
       "name": "FOMC Decision",
@@ -8165,6 +11273,80 @@
       "release_retrieved_at": "2026-11-28T01:48:43.944463Z"
     },
     {
+      "id": "jolts:f4af33e1-19ca-4d0e-ab83-ec1f71d7c1f5",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2026-11-03",
+      "scheduled_at": "2026-11-03T15:00:00Z",
+      "period": "September 2026",
+      "sequence": 0,
+      "status": "published",
+      "previous": 7079.0,
+      "revised": 7190.0,
+      "consensus": null,
+      "actual": 7523.0,
+      "surprise": null,
+      "report_url": "#research/jolts-2026-11-03-c8e17eae622b",
+      "release": {
+        "published_date": "2026-11-03",
+        "period": "September 2026",
+        "url": "https://www.bls.gov/news.release/archives/jolts_11032026.htm",
+        "metrics": [
+          {
+            "label": "Total nonfarm job openings",
+            "units": "Thousands of openings, seasonally adjusted",
+            "actual": 7523.0,
+            "previous": 7079.0,
+            "revised": 7190.0
+          },
+          {
+            "label": "Job openings rate",
+            "units": "%, seasonally adjusted",
+            "actual": 4.5,
+            "previous": 4.3,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm hires",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5402.0,
+            "previous": 5271.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm separations",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 5319.0,
+            "previous": 5175.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm quits",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 3365.0,
+            "previous": 3044.0,
+            "revised": null
+          },
+          {
+            "label": "Total nonfarm layoffs and discharges",
+            "units": "Thousands, seasonally adjusted",
+            "actual": 1641.0,
+            "previous": 1768.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
+    },
+    {
       "id": "payrolls:92fcedab-204a-46b6-904a-70cb46bafdb2",
       "indicator": "payrolls",
       "name": "Nonfarm Payrolls",
@@ -8290,6 +11472,80 @@
         ]
       },
       "release_retrieved_at": "2026-11-28T01:49:25.507878Z"
+    },
+    {
+      "id": "ppi:0e068cb5-2188-4bfd-861e-97aac53dadff",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "% month over month, seasonally adjusted",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2026-11-13",
+      "scheduled_at": "2026-11-13T13:30:00Z",
+      "period": "October 2026",
+      "sequence": 0,
+      "status": "published",
+      "previous": 1.4,
+      "revised": null,
+      "consensus": null,
+      "actual": 0.3,
+      "surprise": null,
+      "report_url": "#research/ppi-2026-11-13-5eda253710f4",
+      "release": {
+        "published_date": "2026-11-13",
+        "period": "October 2026",
+        "url": "https://www.bls.gov/news.release/archives/ppi_11132026.htm",
+        "metrics": [
+          {
+            "label": "Headline PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.3,
+            "previous": 1.4,
+            "revised": null
+          },
+          {
+            "label": "Headline PPI (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 6.5,
+            "previous": 6.3,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.5,
+            "previous": 0.5,
+            "revised": null
+          },
+          {
+            "label": "PPI less food, energy, and trade services (annual)",
+            "units": "% year over year, unadjusted",
+            "actual": 4.9,
+            "previous": 5.0,
+            "revised": null
+          },
+          {
+            "label": "Final demand goods PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.5,
+            "previous": 2.5,
+            "revised": null
+          },
+          {
+            "label": "Final demand services PPI (monthly)",
+            "units": "% month over month, seasonally adjusted",
+            "actual": 0.2,
+            "previous": 1.0,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-11-28T21:24:57.134774Z"
     },
     {
       "id": "gdp:395d58c3-51cf-44ef-b5bd-d35240623299",
@@ -8454,6 +11710,32 @@
       "release_retrieved_at": "2026-11-28T01:48:43.944463Z"
     },
     {
+      "id": "jolts:1d8ac89d-ed64-4dce-844a-a24951208945",
+      "indicator": "jolts",
+      "name": "JOLTS Job Openings",
+      "title": "Job Openings and Labor Turnover Survey",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Labour market",
+      "impact": "medium",
+      "units": "Thousands of openings",
+      "source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
+      "source_date": "2026-12-01",
+      "scheduled_at": "2026-12-01T15:00:00Z",
+      "period": "October 2026",
+      "sequence": 0,
+      "status": "scheduled",
+      "previous": null,
+      "revised": null,
+      "consensus": null,
+      "actual": null,
+      "surprise": null,
+      "report_url": null,
+      "release": null,
+      "release_retrieved_at": null
+    },
+    {
       "id": "payrolls:06c28939-7346-46f0-872e-afa00ccadc5d",
       "indicator": "payrolls",
       "name": "Nonfarm Payrolls",
@@ -8519,6 +11801,32 @@
       "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
       "source_date": "2026-12-10",
       "scheduled_at": "2026-12-10T13:30:00Z",
+      "period": "November 2026",
+      "sequence": 0,
+      "status": "scheduled",
+      "previous": null,
+      "revised": null,
+      "consensus": null,
+      "actual": null,
+      "surprise": null,
+      "report_url": null,
+      "release": null,
+      "release_retrieved_at": null
+    },
+    {
+      "id": "ppi:f34477fe-4d0a-4c31-b389-52ffc6506e1a",
+      "indicator": "ppi",
+      "name": "Producer Price Index",
+      "title": "Producer Price Index",
+      "source": "bls",
+      "agency": "Bureau of Labor Statistics",
+      "country": "US",
+      "category": "Inflation",
+      "impact": "high",
+      "units": "Percent change",
+      "source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
+      "source_date": "2026-12-15",
+      "scheduled_at": "2026-12-15T13:30:00Z",
       "period": "November 2026",
       "sequence": 0,
       "status": "scheduled",

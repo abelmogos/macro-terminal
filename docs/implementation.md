@@ -9,7 +9,7 @@
 | 5. Research generation | Build deterministic reports first. Add optional AI providers with structured validation, disclosures and an approval mode. |
 | 6. Automated research | Stage official releases, historical datasets, and reports together. Validate them before updating the static bundle and deploying through GitHub Actions. |
 | 7. Website expansion | Expose the calendar and research alongside the overview, Treasury market intelligence, Data Explorer and Federal Reserve dashboards. |
-| 8. Expansion | Validate production reliability and extend coverage. |
+| 8. Expansion | Add PPI and JOLTS coverage. Verify the stored publication, staged rebuild and production app in CI. |
 
 ## Schedule data contract
 
@@ -23,7 +23,7 @@ Market impact is assigned in configuration. Publication timestamps and results r
 
 ## Bulletin data contract
 
-BLS jobs and CPI, BEA GDP and PCE, and Federal Reserve decisions are sourced from release-specific official publications. Confirmed events retain the linked bulletin, publication date, retrieval time and ordered metric values with units. The first metric is the headline shown in **Latest published figures**. Ranges retain their two bounds. Historical figures reflect the linked bulletin vintage, including prior-period revisions when explicitly supported. Automated consensus and market-data providers are outside this release.
+BLS payrolls, CPI, PPI and JOLTS, BEA GDP and PCE, and Federal Reserve decisions are sourced from release-specific official publications. Confirmed events retain the linked bulletin, publication date, retrieval time and ordered metric values with units. The first metric is the headline shown in **Latest published figures**. Ranges retain their two bounds. Historical figures reflect the linked bulletin vintage, including prior-period revisions when explicitly supported. Automated consensus and market-data providers are outside this release.
 
 The collector skips future and postponed entries. It validates the bulletin date before attaching data, and stores the first confirmed payload against the event ID. Normal syncs check the last 45 days for missing figures. A larger explicit backfill can include historical dates still represented in the calendar. Older bulletins can be missing, changed or outside published feed coverage.
 
@@ -62,6 +62,12 @@ The static site uses fragment navigation with relative data and asset URLs. The 
 
 Market Intelligence reads official Treasury par yield CSVs. The included snapshot shows daily observations, using the preceding published business-day observation for basis-point comparisons and leaving unavailable maturities blank. The publisher validates the data before replacement, retains the last valid Treasury snapshot on retrieval failure and marks it cached. These data cannot measure intraday market reactions or attribute a daily move to an economic release. Equity, commodity, currency, volatility and futures feeds require separate verified redistribution sources.
 
+## Release verification and expanded indicators
+
+PPI uses published final-demand monthly and annual changes and preserves the distinct index excluding food, energy and trade services. JOLTS uses the published seasonally adjusted national vacancy and turnover tables. The headline level is in thousands of openings. Counts are separate from their rates, and openings are a month-end stock while hires, quits and layoffs are monthly flows. Only exact, supported prior-month revisions appear as revisions. A cancelled or missing bulletin remains absent.
+
+The PR workflow validates both the actual stored public artifacts and a separate offline staged rebuild. It runs Chromium against the production site under a repository subpath. Tests cover history exports, schedule and bulletin date integrity, report links and downloads, keyboard and mobile interactions, and preservation of prior reports after a failed publication. The validator checks recorded bulletin retrieval times against their release date, known schedule and snapshot creation time.
+
 ## Credentials and provider decisions
 
-Deterministic Phases 1–7 use public official schedules and bulletins and require no source credentials. Later phases should assess BLS and BEA API registration, FRED/ALFRED API access, market redistribution terms, and licensed forecast coverage. Consensus is optional. AI API keys are optional and used only for explicit commentary requests.
+Deterministic Phases 1–8 use public official schedules and bulletins and require no source credentials. Later phases should assess BLS and BEA API registration, FRED/ALFRED API access, market redistribution terms, and licensed forecast coverage. Consensus is optional. AI API keys are optional and used only for explicit commentary requests.

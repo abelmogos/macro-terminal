@@ -1,6 +1,6 @@
 # Macro Terminal
 
-Macro Terminal is an open-source U.S. macroeconomic research platform under development. Phases 1–7 provide a Python pipeline for official schedules and release figures, SQLite storage, an interactive React calendar, historical charts, source-cited research briefs, CSV and Parquet downloads, a subscribable iCalendar feed, a Federal Reserve dashboard, daily Treasury yields, and a GitHub Pages deployment workflow.
+Macro Terminal is an open-source U.S. macroeconomic research platform under development. Phases 1–8 provide a Python pipeline for official schedules and release figures, SQLite storage, an interactive React calendar, historical charts, source-cited research briefs, CSV and Parquet downloads, a subscribable iCalendar feed, a Federal Reserve dashboard, daily Treasury yields, and a GitHub Pages deployment workflow.
 
 ## Open the calendar on a Mac
 
@@ -63,6 +63,8 @@ Run the approval separately after reading the proposed commentary printed in Ter
 | --- | --- |
 | Nonfarm Payrolls | [BLS Employment Situation](https://www.bls.gov/schedule/news_release/empsit.htm) |
 | CPI | [BLS CPI](https://www.bls.gov/schedule/news_release/cpi.htm) |
+| PPI | [BLS Producer Price Index](https://www.bls.gov/schedule/news_release/ppi.htm) |
+| JOLTS job openings | [BLS Job Openings and Labor Turnover Survey](https://www.bls.gov/schedule/news_release/jolts.htm) |
 | GDP | [BEA release schedule](https://www.bea.gov/news/schedule) |
 | PCE inflation | [BEA Personal Income and Outlays](https://www.bea.gov/news/schedule) |
 | FOMC decisions | [Federal Reserve meeting calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) and monthly calendars |
@@ -88,6 +90,22 @@ The first command checks a live staged build and leaves the current static bundl
 4. Run with **preview_only** off to persist and deploy the verified calendar, history and research. The site URL appears on the **deploy** job. Test the Overview, a calendar report link and a Markdown download after the first deployment. The built site uses relative asset paths for GitHub Pages project sites.
 
 Scheduled updates run every six hours, subject to Actions availability. The workflow uses the Actions-issued repository token and standard Pages deployment permissions. It runs without AI credentials. New or corrected research text receives a new content-addressed Markdown version. Earlier Markdown files stay available.
+
+## Verify the release
+
+With the developer dependencies installed, run:
+
+```sh
+python -m pytest -q
+python -m macro_terminal.publish --verify-public
+python -m macro_terminal.publish --offline --check-only
+npm ci --prefix frontend
+npm exec --prefix frontend -- playwright-core install --only-shell chromium
+npm run build --prefix frontend
+npm run test:browser --prefix frontend
+```
+
+`--verify-public` checks the stored data and manifest that the frontend consumes. The offline check separately exercises a clean staged rebuild. The browser test serves the production build at a GitHub Pages-style repository path and verifies routes, keyboard interactions, downloads and mobile layout. Scheduled deployment still requires a repository with Pages enabled and permission to write the publication snapshot.
 
 ## Configure and maintain
 

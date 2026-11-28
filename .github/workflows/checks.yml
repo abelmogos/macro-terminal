@@ -26,6 +26,14 @@ jobs:
       - name: Validate the checked-in public bundle offline
         env:
           MACRO_RESEARCH_PROVIDER: 'off'
+        run: python -m macro_terminal.publish --verify-public
+      - name: Test offline regeneration in staging
+        env:
+          MACRO_RESEARCH_PROVIDER: 'off'
         run: python -m macro_terminal.publish --offline --check-only
       - run: npm ci --prefix frontend
       - run: npm run build --prefix frontend
+      - name: Install Chromium for browser checks
+        working-directory: frontend
+        run: npx --no-install playwright-core install --with-deps --only-shell chromium
+      - run: npm run test:browser --prefix frontend

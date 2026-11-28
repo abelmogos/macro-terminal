@@ -237,8 +237,16 @@ def validate_publication(
         events = _events(snapshot)
         snapshot_at = _instant(snapshot["generated_at"])
         publication_day = snapshot_at.astimezone(EASTERN).date()
-        if any(row.release and row.release.published_date > publication_day for row in events.values()):
-            raise ValueError("Calendar snapshot contains a verified bulletin dated after generation")
+        for row in events.values():
+            if row.release is None:
+                continue
+            if row.release.published_date > publication_day:
+                raise ValueError("Calendar snapshot contains a verified bulletin dated after generation")
+            retrieved = row.release_retrieved_at
+            if retrieved and (retrieved > snapshot_at
+                              or retrieved.astimezone(EASTERN).date() < row.release.published_date
+                              or (row.scheduled_at and retrieved < row.scheduled_at)):
+                raise ValueError(f"Bulletin retrieval timestamp is outside the publication window: {row.id}")
         _check_calendar(root, snapshot, events)
         if (root / "markets.json").exists():
             markets = read_markets(_inside(root, "markets.json"))
