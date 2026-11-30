@@ -2,7 +2,7 @@
   "schema_version": 1,
   "observed_date": "2026-11-27",
   "previous_date": "2026-11-25",
-  "retrieved_at": "2026-11-29T20:41:38.719421Z",
+  "retrieved_at": "2026-11-30T08:41:01.006679Z",
   "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
   "source_name": "U.S. Department of the Treasury",
   "error": null,
@@ -15,10 +15,6 @@
       "previous_pct": 4.27,
       "change_bp": 0.0,
       "history": [
-        {
-          "date": "2026-06-03",
-          "yield_pct": 3.71
-        },
         {
           "date": "2026-06-04",
           "yield_pct": 3.71
@@ -514,10 +510,6 @@
       "change_bp": 0.0,
       "history": [
         {
-          "date": "2026-06-03",
-          "yield_pct": 3.72
-        },
-        {
           "date": "2026-06-04",
           "yield_pct": 3.7
         },
@@ -1011,10 +1003,6 @@
       "previous_pct": 4.34,
       "change_bp": 1.0,
       "history": [
-        {
-          "date": "2026-06-03",
-          "yield_pct": 3.78
-        },
         {
           "date": "2026-06-04",
           "yield_pct": 3.78
@@ -1510,10 +1498,6 @@
       "change_bp": 1.0,
       "history": [
         {
-          "date": "2026-06-03",
-          "yield_pct": 3.77
-        },
-        {
           "date": "2026-06-04",
           "yield_pct": 3.76
         },
@@ -2007,10 +1991,6 @@
       "previous_pct": 4.44,
       "change_bp": 2.0,
       "history": [
-        {
-          "date": "2026-06-03",
-          "yield_pct": 3.78
-        },
         {
           "date": "2026-06-04",
           "yield_pct": 3.78
@@ -2506,10 +2486,6 @@
       "change_bp": 5.0,
       "history": [
         {
-          "date": "2026-06-03",
-          "yield_pct": 3.84
-        },
-        {
           "date": "2026-06-04",
           "yield_pct": 3.82
         },
@@ -3003,10 +2979,6 @@
       "previous_pct": 4.61,
       "change_bp": 8.0,
       "history": [
-        {
-          "date": "2026-06-03",
-          "yield_pct": 4.08
-        },
         {
           "date": "2026-06-04",
           "yield_pct": 4.05
@@ -3502,10 +3474,6 @@
       "change_bp": 8.0,
       "history": [
         {
-          "date": "2026-06-03",
-          "yield_pct": 4.14
-        },
-        {
           "date": "2026-06-04",
           "yield_pct": 4.1
         },
@@ -3999,10 +3967,6 @@
       "previous_pct": 4.65,
       "change_bp": 9.0,
       "history": [
-        {
-          "date": "2026-06-03",
-          "yield_pct": 4.21
-        },
         {
           "date": "2026-06-04",
           "yield_pct": 4.18
@@ -4498,10 +4462,6 @@
       "change_bp": 8.0,
       "history": [
         {
-          "date": "2026-06-03",
-          "yield_pct": 4.34
-        },
-        {
           "date": "2026-06-04",
           "yield_pct": 4.32
         },
@@ -4995,10 +4955,6 @@
       "previous_pct": 4.85,
       "change_bp": 9.0,
       "history": [
-        {
-          "date": "2026-06-03",
-          "yield_pct": 4.49
-        },
         {
           "date": "2026-06-04",
           "yield_pct": 4.47
@@ -5494,10 +5450,6 @@
       "change_bp": 8.0,
       "history": [
         {
-          "date": "2026-06-03",
-          "yield_pct": 5.0
-        },
-        {
           "date": "2026-06-04",
           "yield_pct": 4.98
         },
@@ -5991,10 +5943,6 @@
       "previous_pct": 5.24,
       "change_bp": 9.0,
       "history": [
-        {
-          "date": "2026-06-03",
-          "yield_pct": 4.99
-        },
         {
           "date": "2026-06-04",
           "yield_pct": 4.97
