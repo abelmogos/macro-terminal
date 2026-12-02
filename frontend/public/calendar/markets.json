@@ -5,7 +5,7 @@
   "retrieved_at": "2026-12-01T02:33:09.643169Z",
   "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
   "source_name": "U.S. Department of the Treasury",
-  "error": null,
+  "error": "The Treasury refresh failed. Showing the last verified observations.",
   "series": [
     {
       "id": "1m",
