@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T11:41:15.860273+00:00",
+  "generated_at": "2026-12-10T03:19:31.837292+00:00",
   "sources": {
-    "bea": "2026-12-09T11:41:14.940643+00:00",
+    "bea": "2026-12-10T03:19:31.235544+00:00",
     "bls": "2026-11-28T21:24:24.537114+00:00",
-    "fed": "2026-12-09T11:41:15.797129+00:00"
+    "fed": "2026-12-10T03:19:31.735581+00:00"
   },
   "errors": [
     "bls"
@@ -11775,21 +11775,37 @@
       "country": "US",
       "category": "Monetary policy",
       "impact": "high",
-      "units": "Percent target range",
-      "source_url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+      "units": "Percent",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
       "source_date": "2026-12-09",
       "scheduled_at": "2026-12-09T19:00:00Z",
       "period": "December 8-9*, 2026",
-      "sequence": 0,
-      "status": "scheduled",
+      "sequence": 1,
+      "status": "published",
       "previous": null,
       "revised": null,
       "consensus": null,
       "actual": null,
       "surprise": null,
-      "report_url": null,
-      "release": null,
-      "release_retrieved_at": null
+      "report_url": "#research/fomc-2026-12-09-dc215cd2a044",
+      "release": {
+        "published_date": "2026-12-09",
+        "period": "December 8-9*, 2026",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+        "metrics": [
+          {
+            "label": "Federal funds rate target range",
+            "units": "Percent",
+            "actual": [
+              4.0,
+              4.25
+            ],
+            "previous": null,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-12-10T03:19:31.796095Z"
     },
     {
       "id": "cpi:a434d240-87cd-4fcc-afb4-2c923808b7c1",

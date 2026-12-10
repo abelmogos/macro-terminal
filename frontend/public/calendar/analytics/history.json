@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T11:41:15.860273+00:00",
+  "generated_at": "2026-12-10T03:19:31.837292+00:00",
   "series": [
     {
       "id": "cpi-core-cpi-annual-year-over-year-unadjusted",
@@ -2735,29 +2735,51 @@
           "forecast_as_of": null,
           "surprise": null,
           "surprise_z": null
+        },
+        {
+          "observation_date": "2026-12-09",
+          "period": "December 8-9*, 2026",
+          "published_date": "2026-12-09",
+          "event_id": "fomc:2026-12-08",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "actual": [
+            4.0,
+            4.25
+          ],
+          "previous": null,
+          "revised": null,
+          "estimate": null,
+          "consensus": null,
+          "derived": null,
+          "revision": null,
+          "vintage_change": null,
+          "forecast_source": null,
+          "forecast_as_of": null,
+          "surprise": null,
+          "surprise_z": null
         }
       ],
       "stats": {
         "scalar": null,
         "lower": {
-          "change": 0.0,
-          "average": 3.7291666666666665,
-          "stdev": 0.29112503822032876,
-          "percentile": 46.73913043478261,
+          "change": 0.25,
+          "average": 3.7083333333333335,
+          "stdev": 0.25746432527221863,
+          "percentile": 52.12765957446808,
           "min": 3.5,
           "max": 4.25,
           "count": 12,
-          "trend": "flat"
+          "trend": "rising"
         },
         "upper": {
-          "change": 0.0,
-          "average": 3.9791666666666665,
-          "stdev": 0.29112503822032876,
-          "percentile": 46.73913043478261,
+          "change": 0.25,
+          "average": 3.9583333333333335,
+          "stdev": 0.25746432527221863,
+          "percentile": 52.12765957446808,
           "min": 3.75,
           "max": 4.5,
           "count": 12,
-          "trend": "flat"
+          "trend": "rising"
         }
       }
     },

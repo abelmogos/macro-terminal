@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "observed_date": "2026-12-08",
-  "previous_date": "2026-12-07",
-  "retrieved_at": "2026-12-09T11:41:15.860273Z",
+  "observed_date": "2026-12-09",
+  "previous_date": "2026-12-08",
+  "retrieved_at": "2026-12-10T03:19:31.837292Z",
   "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
   "source_name": "U.S. Department of the Treasury",
   "error": null,
@@ -11,8 +11,8 @@
       "id": "1m",
       "label": "1-month",
       "months": 1,
-      "yield_pct": 4.29,
-      "previous_pct": 4.28,
+      "yield_pct": 4.3,
+      "previous_pct": 4.29,
       "change_bp": 1.0,
       "history": [
         {
@@ -498,6 +498,10 @@
         {
           "date": "2026-12-08",
           "yield_pct": 4.29
+        },
+        {
+          "date": "2026-12-09",
+          "yield_pct": 4.3
         }
       ]
     },
@@ -505,9 +509,9 @@
       "id": "2m",
       "label": "2-month",
       "months": 2,
-      "yield_pct": 4.36,
+      "yield_pct": 4.35,
       "previous_pct": 4.36,
-      "change_bp": 0.0,
+      "change_bp": -1.0,
       "history": [
         {
           "date": "2026-06-15",
@@ -992,6 +996,10 @@
         {
           "date": "2026-12-08",
           "yield_pct": 4.36
+        },
+        {
+          "date": "2026-12-09",
+          "yield_pct": 4.35
         }
       ]
     },
@@ -999,9 +1007,9 @@
       "id": "3m",
       "label": "3-month",
       "months": 3,
-      "yield_pct": 4.37,
+      "yield_pct": 4.38,
       "previous_pct": 4.37,
-      "change_bp": 0.0,
+      "change_bp": 1.0,
       "history": [
         {
           "date": "2026-06-15",
@@ -1486,6 +1494,10 @@
         {
           "date": "2026-12-08",
           "yield_pct": 4.37
+        },
+        {
+          "date": "2026-12-09",
+          "yield_pct": 4.38
         }
       ]
     },
@@ -1493,8 +1505,8 @@
       "id": "4m",
       "label": "4-month",
       "months": 4,
-      "yield_pct": 4.47,
-      "previous_pct": 4.46,
+      "yield_pct": 4.48,
+      "previous_pct": 4.47,
       "change_bp": 1.0,
       "history": [
         {
@@ -1980,6 +1992,10 @@
         {
           "date": "2026-12-08",
           "yield_pct": 4.47
+        },
+        {
+          "date": "2026-12-09",
+          "yield_pct": 4.48
         }
       ]
     },
@@ -2474,6 +2490,10 @@
         {
           "date": "2026-12-08",
           "yield_pct": 4.54
+        },
+        {
+          "date": "2026-12-09",
+          "yield_pct": 4.54
         }
       ]
     },
@@ -2481,9 +2501,9 @@
       "id": "1y",
       "label": "1-year",
       "months": 12,
-      "yield_pct": 4.71,
-      "previous_pct": 4.68,
-      "change_bp": 3.0,
+      "yield_pct": 4.7,
+      "previous_pct": 4.71,
+      "change_bp": -1.0,
       "history": [
         {
           "date": "2026-06-15",
@@ -2968,6 +2988,10 @@
         {
           "date": "2026-12-08",
           "yield_pct": 4.71
+        },
+        {
+          "date": "2026-12-09",
+          "yield_pct": 4.7
         }
       ]
     },
@@ -2975,9 +2999,9 @@
       "id": "2y",
       "label": "2-year",
       "months": 24,
-      "yield_pct": 4.83,
-      "previous_pct": 4.79,
-      "change_bp": 4.0,
+      "yield_pct": 4.78,
+      "previous_pct": 4.83,
+      "change_bp": -5.0,
       "history": [
         {
           "date": "2026-06-15",
@@ -3462,6 +3486,10 @@
         {
           "date": "2026-12-08",
           "yield_pct": 4.83
+        },
+        {
+          "date": "2026-12-09",
+          "yield_pct": 4.78
         }
       ]
     },
@@ -3469,9 +3497,9 @@
       "id": "3y",
       "label": "3-year",
       "months": 36,
-      "yield_pct": 4.81,
-      "previous_pct": 4.78,
-      "change_bp": 3.0,
+      "yield_pct": 4.74,
+      "previous_pct": 4.81,
+      "change_bp": -7.0,
       "history": [
         {
           "date": "2026-06-15",
@@ -3956,6 +3984,10 @@
         {
           "date": "2026-12-08",
           "yield_pct": 4.81
+        },
+        {
+          "date": "2026-12-09",
+          "yield_pct": 4.74
         }
       ]
     },
@@ -3963,9 +3995,9 @@
       "id": "5y",
       "label": "5-year",
       "months": 60,
-      "yield_pct": 4.85,
-      "previous_pct": 4.84,
-      "change_bp": 1.0,
+      "yield_pct": 4.78,
+      "previous_pct": 4.85,
+      "change_bp": -7.0,
       "history": [
         {
           "date": "2026-06-15",
@@ -4450,6 +4482,10 @@
         {
           "date": "2026-12-08",
           "yield_pct": 4.85
+        },
+        {
+          "date": "2026-12-09",
+          "yield_pct": 4.78
         }
       ]
     },
@@ -4457,9 +4493,9 @@
       "id": "7y",
       "label": "7-year",
       "months": 84,
-      "yield_pct": 4.92,
-      "previous_pct": 4.91,
-      "change_bp": 1.0,
+      "yield_pct": 4.84,
+      "previous_pct": 4.92,
+      "change_bp": -8.0,
       "history": [
         {
           "date": "2026-06-15",
@@ -4944,6 +4980,10 @@
         {
           "date": "2026-12-08",
           "yield_pct": 4.92
+        },
+        {
+          "date": "2026-12-09",
+          "yield_pct": 4.84
         }
       ]
     },
@@ -4951,9 +4991,9 @@
       "id": "10y",
       "label": "10-year",
       "months": 120,
-      "yield_pct": 5.01,
+      "yield_pct": 4.92,
       "previous_pct": 5.01,
-      "change_bp": 0.0,
+      "change_bp": -9.0,
       "history": [
         {
           "date": "2026-06-15",
@@ -5438,6 +5478,10 @@
         {
           "date": "2026-12-08",
           "yield_pct": 5.01
+        },
+        {
+          "date": "2026-12-09",
+          "yield_pct": 4.92
         }
       ]
     },
@@ -5445,9 +5489,9 @@
       "id": "20y",
       "label": "20-year",
       "months": 240,
-      "yield_pct": 5.42,
-      "previous_pct": 5.41,
-      "change_bp": 1.0,
+      "yield_pct": 5.35,
+      "previous_pct": 5.42,
+      "change_bp": -7.0,
       "history": [
         {
           "date": "2026-06-15",
@@ -5932,6 +5976,10 @@
         {
           "date": "2026-12-08",
           "yield_pct": 5.42
+        },
+        {
+          "date": "2026-12-09",
+          "yield_pct": 5.35
         }
       ]
     },
@@ -5939,9 +5987,9 @@
       "id": "30y",
       "label": "30-year",
       "months": 360,
-      "yield_pct": 5.38,
-      "previous_pct": 5.37,
-      "change_bp": 1.0,
+      "yield_pct": 5.31,
+      "previous_pct": 5.38,
+      "change_bp": -7.0,
       "history": [
         {
           "date": "2026-06-15",
@@ -6426,6 +6474,10 @@
         {
           "date": "2026-12-08",
           "yield_pct": 5.38
+        },
+        {
+          "date": "2026-12-09",
+          "yield_pct": 5.31
         }
       ]
     }
