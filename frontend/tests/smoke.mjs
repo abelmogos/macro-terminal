@@ -126,9 +126,11 @@ try {
   await page.reload();
   await reportHeading.waitFor();
   assert.equal(page.url(), reportUrl);
+  await page.getByRole('heading', { name: 'What this means', exact: true }).waitFor();
   const markdown = await download(page, 'Download Markdown', basename(report.markdown_path));
   assert.ok(markdown.toString().includes(report.title));
   assert.match(markdown.toString(), /## Executive summary/);
+  assert.match(markdown.toString(), /## What this means/);
 
   await page.goto(new URL(`#history/${series.id}`, homepage).href);
   const seriesSelect = page.getByRole('combobox', { name: 'Indicator and measure' });

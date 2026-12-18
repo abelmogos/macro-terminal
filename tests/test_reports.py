@@ -57,6 +57,9 @@ def test_report_preserves_vintage_and_compares_only_available_data():
     assert "revised Real GDP growth for the preceding period from 2.2% to 2.4%" in narrative
     assert "advance estimate had this period at 3.4%" in narrative
     assert "0.9 percentage points higher" in narrative
+    explanation = _paragraphs(report, "What this means")
+    assert "produced more" in explanation and "grew faster" in explanation
+    assert "same quarter was revised from 3.4% to 4.3%" in explanation
     assert "999.9" not in narrative and "1,000.1" not in narrative
     assert {entry["url"] for entry in report["sources"]} == {
         str(row.release.url) for row in (release, previous_stage, previous_quarter)
@@ -92,6 +95,7 @@ def test_report_handles_fed_range_and_factual_market_limits():
     assert latest["figures"][0]["actual"] == [3.75, 4.0]
     assert "3.75% to 4%" in _paragraphs(latest, "Executive summary")
     assert "4% to 4.25%" in _paragraphs(latest, "Historical analysis")
+    assert "lowered its target range" in _paragraphs(latest, "What this means")
     assert "Verified market prices" in _paragraphs(latest, "Financial market reaction")
     assert "Key risks" in _paragraphs(latest, "Forward-looking scenarios")
 
@@ -129,3 +133,30 @@ def test_expansion_briefs_use_new_exact_series_and_secondary_figures():
     assert reports["jolts"]["history_url"].startswith("#history/jolts-total-nonfarm-job-openings")
     assert "7,523 thousand openings" in _paragraphs(reports["jolts"], "Executive summary")
     assert "5,200 thousand" in _paragraphs(reports["jolts"], "Detailed economic analysis")
+
+
+def test_meaning_distinguishes_slower_positive_growth_from_a_decline():
+    slowing = _gdp("2026-11-25", "3rd Quarter 2026", "Second", 2.3, previous=2.1, revised=2.4)
+    contraction = _gdp("2026-10-29", "3rd Quarter 2026", "Advance", -0.5, previous=2.4)
+    release_reports = {
+        report["event_id"]: report
+        for report in build_reports([slowing, contraction], summarize_history([slowing, contraction], NOW))
+    }
+    slowing_meaning = _paragraphs(release_reports[slowing.id], "What this means")
+    assert "produced more" in slowing_meaning and "grew more slowly" in slowing_meaning
+    assert "produced less" in _paragraphs(release_reports[contraction.id], "What this means")
+
+
+def test_meaning_uses_the_published_price_comparison_period():
+    monthly = _event(
+        "cpi", "2026-11-10", "October 2026", "Headline CPI (monthly)",
+        "% month over month, seasonally adjusted", 0.4, previous=0.6,
+    )
+    annual = _event(
+        "cpi", "2026-10-14", "September 2026", "Headline CPI (annual)",
+        "% year over year, unadjusted", -0.1, previous=0.2,
+    )
+    newest, older = build_reports([monthly, annual], summarize_history([monthly, annual], NOW))
+    monthly_meaning = _paragraphs(newest, "What this means")
+    assert "higher than the previous month" in monthly_meaning and "rose at a slower pace" in monthly_meaning
+    assert "lower than a year earlier" in _paragraphs(older, "What this means")

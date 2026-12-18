@@ -166,9 +166,11 @@ def render_markdown(report: dict) -> bytes:
         ])
     else:
         lines.extend(["Generated from official data using the deterministic report template.", ""])
-    for section in report["sections"]:
+    sections = report["sections"]
+    figures_after = next((section for section in sections if section["title"] == "What this means"), sections[0])
+    for section in sections:
         lines.extend([f"## {section['title']}", "", *[f"{text}\n" for text in section["paragraphs"]]])
-        if section["title"] == report["sections"][0]["title"]:
+        if section is figures_after:
             lines.extend([
                 "## Key figures", "",
                 "| Measure | Units | Actual | Previous | Revised | Consensus | Surprise |",

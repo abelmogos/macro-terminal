@@ -63,8 +63,10 @@ function BriefFigures({ report }: { report: Brief }) {
   </section>;
 }
 
-function BriefSection({ section, historyUrl }: { section: Section; historyUrl?: string }) {
-  return <section className="brief-section">
+function BriefSection({ section, historyUrl, emphasized = false }: {
+  section: Section; historyUrl?: string; emphasized?: boolean;
+}) {
+  return <section className={emphasized ? "brief-section brief-meaning" : "brief-section"}>
     <h3>{section.title}</h3>
     {section.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
     {section.title === 'Historical analysis' && <p><a href={historyUrl ?? "#history"}>Explore historical charts</a></p>}
@@ -76,6 +78,7 @@ function BriefArticle({ report, titleRef }: {
   titleRef: Ref<HTMLHeadingElement>;
 }) {
   const summary = report.sections.find(section => section.title.toLowerCase() === 'executive summary');
+  const meaning = report.sections.find(section => section.title === 'What this means');
   return <article className="brief-article card" aria-labelledby="brief-title">
     <header className="brief-article-header">
       <p className="brief-metadata">{report.agency} <span aria-hidden="true">·</span> <PublishedDate iso={report.published_date}/></p>
@@ -87,8 +90,9 @@ function BriefArticle({ report, titleRef }: {
       </div>
     </header>
     {summary && <BriefSection section={summary}/>}
+    {meaning && <BriefSection section={meaning} emphasized/>}
     <BriefFigures report={report}/>
-    {report.sections.filter(section => section !== summary).map(section =>
+    {report.sections.filter(section => section !== summary && section !== meaning).map(section =>
       <BriefSection section={section} historyUrl={report.history_url} key={section.title}/>)}
     {!!report.related?.length && <section className="brief-section" aria-labelledby="brief-related-list">
       <h3 id="brief-related-list">Related briefs</h3>

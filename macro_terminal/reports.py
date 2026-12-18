@@ -6,6 +6,7 @@ from hashlib import sha256
 from math import isfinite
 
 from .models import Event, ReleaseMetric
+from .report_explanations import explain_release
 from .sources import EASTERN
 from .statistics import scalar_series_stats, surprise
 
@@ -233,7 +234,9 @@ def _match(event: Event, metric: ReleaseMetric, index: dict) -> tuple[dict, dict
     return None
 
 
-def _historical(series: dict, current: dict, sources: dict[str, str]) -> list[str]:
+def _historical(
+    series: dict, current: dict, sources: dict[str, str],
+) -> tuple[list[str], dict | None, dict | None]:
     units = series["units"]
     earlier = sorted(
         (point for point in series["points"] if point["published_date"] < current["published_date"]),
@@ -244,8 +247,8 @@ def _historical(series: dict, current: dict, sources: dict[str, str]) -> list[st
         if point["observation_date"] < current["observation_date"] and point["estimate"] == current["estimate"]:
             recent[point["observation_date"]] = point
     paragraphs = []
-    if recent:
-        previous = recent[max(recent)]
+    previous = recent[max(recent)] if recent else None
+    if previous is not None:
         paragraphs.append(f'The last comparable captured observation was {_value(previous["actual"], units)} '
                           f'for {previous["period"]}.')
         sources.setdefault(previous["url"], f'Prior comparable bulletin ({previous["published_date"]})')
@@ -262,12 +265,12 @@ def _historical(series: dict, current: dict, sources: dict[str, str]) -> list[st
     else:
         paragraphs.append("The archive contains no earlier comparable observation for this reporting basis.")
     prior_vintages = [point for point in earlier if point["observation_date"] == current["observation_date"]]
-    if prior_vintages:
-        previous = prior_vintages[-1]
-        sources.setdefault(previous["url"], f'Earlier estimate for the same period ({previous["published_date"]})')
-        label = previous["estimate"] or "Earlier bulletin"
-        comparison = f'The {label.lower()} had this period at {_value(previous["actual"], units)}.'
-        delta = surprise(current["actual"], previous["actual"])
+    earlier_estimate = prior_vintages[-1] if prior_vintages else None
+    if earlier_estimate is not None:
+        sources.setdefault(earlier_estimate["url"], f'Earlier estimate for the same period ({earlier_estimate["published_date"]})')
+        label = earlier_estimate["estimate"] or "Earlier bulletin"
+        comparison = f'The {label.lower()} had this period at {_value(earlier_estimate["actual"], units)}.'
+        delta = surprise(current["actual"], earlier_estimate["actual"])
         if delta is not None:
             if delta == 0:
                 comparison += " The latest estimate is unchanged."
@@ -275,7 +278,7 @@ def _historical(series: dict, current: dict, sources: dict[str, str]) -> list[st
                 direction = "higher" if delta > 0 else "lower"
                 comparison += f" The latest estimate is {_change(abs(delta), units)} {direction}."
         paragraphs.append(comparison)
-    return paragraphs
+    return paragraphs, previous, earlier_estimate
 
 
 def _forecast(event: Event, point: dict) -> tuple[float | None, str | None]:
@@ -340,9 +343,18 @@ def _report(event: Event, history_index: dict) -> dict:
         distance = _change(abs(lead_surprise), headline["units"])
         summary.append(f"The reading was {distance} {direction} the attributed forecast.")
     highlights = _highlights(event, figures)
-    historical = _historical(*head_match, sources) if head_match else [
-        "A comparable archive series was unavailable for the headline figure.",
-    ]
+    if head_match is None:
+        historical = ["A comparable archive series was unavailable for the headline figure."]
+        previous_reading = earlier_estimate = None
+    else:
+        historical, previous, estimate = _historical(*head_match, sources)
+        previous_reading = previous["actual"] if previous else None
+        earlier_estimate = estimate["actual"] if estimate else None
+    explanation = explain_release(
+        event.indicator, release.metrics[0],
+        earlier_estimate=earlier_estimate if isinstance(earlier_estimate, float) else None,
+        previous_decision=previous_reading if isinstance(previous_reading, list) else None,
+    )
     for figure in figures:
         if figure["revised"] is not None and figure["previous"] is not None and figure["revised"] != figure["previous"]:
             historical.append(
@@ -373,6 +385,7 @@ def _report(event: Event, history_index: dict) -> dict:
         "figures": figures,
         "sections": [
             {"title": "Executive summary", "paragraphs": summary},
+            {"title": "What this means", "paragraphs": explanation},
             {"title": "Historical analysis", "paragraphs": historical},
             {"title": "Detailed economic analysis", "paragraphs": [*highlights, context.analysis]},
             {"title": "Monetary policy implications", "paragraphs": [context.policy]},

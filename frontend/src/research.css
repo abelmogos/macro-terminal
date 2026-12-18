@@ -47,6 +47,7 @@
 .brief-section h3 { margin-bottom: 8px; font-size: 1.05rem; font-weight: 680; }
 .brief-section p { max-width: 78ch; line-height: 1.58; }
 .brief-section p + p { margin-top: 9px; }
+.brief-meaning { background: var(--current); border: 1px solid var(--edge); border-left: 3px solid var(--accent); border-radius: 6px; padding: 14px 16px; }
 .brief-section ul { display: grid; gap: 5px; padding-left: 18px; margin: 4px 0; list-style: disc; overflow-wrap: anywhere; }
 .brief-note { margin-top: 10px; color: var(--muted); font-size: .875rem; }
 .brief-provenance { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 14px; font-size: .875rem; }
