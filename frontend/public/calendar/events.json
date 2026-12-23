@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T06:15:01.814650+00:00",
+  "generated_at": "2026-12-23T14:03:41.102427+00:00",
   "sources": {
-    "bea": "2026-12-23T06:15:01.350086+00:00",
+    "bea": "2026-12-23T14:03:39.670863+00:00",
     "bls": "2026-11-28T21:24:24.537114+00:00",
-    "fed": "2026-12-23T06:15:01.733142+00:00"
+    "fed": "2026-12-23T14:03:40.231627+00:00"
   },
   "errors": [
     "bls"
@@ -11869,21 +11869,76 @@
       "country": "US",
       "category": "Economic growth",
       "impact": "high",
-      "units": "Annualized percent change in real GDP",
+      "units": "% q/q, annualized",
       "source_url": "https://www.bea.gov/data/gdp/gross-domestic-product",
       "source_date": "2026-12-23",
       "scheduled_at": "2026-12-23T13:30:00Z",
       "period": "3rd Quarter 2026",
       "sequence": 0,
-      "status": "scheduled",
-      "previous": null,
+      "status": "published",
+      "previous": 2.2,
       "revised": null,
       "consensus": null,
-      "actual": null,
+      "actual": 4.3,
       "surprise": null,
-      "report_url": null,
-      "release": null,
-      "release_retrieved_at": null
+      "report_url": "#research/gdp-2026-12-23-8107ca9130d3",
+      "release": {
+        "published_date": "2026-12-23",
+        "period": "3rd Quarter 2026",
+        "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+        "metrics": [
+          {
+            "label": "Real GDP growth",
+            "units": "% q/q, annualized",
+            "actual": 4.3,
+            "previous": 2.2,
+            "revised": null
+          },
+          {
+            "label": "Nominal GDP growth",
+            "units": "% q/q, annualized",
+            "actual": 6.3,
+            "previous": null,
+            "revised": null
+          },
+          {
+            "label": "Real final sales to private domestic purchasers",
+            "units": "% q/q, annualized",
+            "actual": 5.5,
+            "previous": null,
+            "revised": null
+          },
+          {
+            "label": "Real gross domestic income growth",
+            "units": "% q/q, annualized",
+            "actual": 4.6,
+            "previous": null,
+            "revised": null
+          },
+          {
+            "label": "Gross domestic purchases prices",
+            "units": "% q/q, annualized",
+            "actual": 2.8,
+            "previous": null,
+            "revised": null
+          },
+          {
+            "label": "PCE prices",
+            "units": "% q/q, annualized",
+            "actual": 2.2,
+            "previous": null,
+            "revised": null
+          },
+          {
+            "label": "Core PCE prices",
+            "units": "% q/q, annualized",
+            "actual": 2.6,
+            "previous": null,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-12-23T14:03:40.947258Z"
     },
     {
       "id": "pce:715d281b-925d-40f9-8400-6a9096a861ec",
@@ -11895,21 +11950,76 @@
       "country": "US",
       "category": "Inflation",
       "impact": "high",
-      "units": "Percent change",
+      "units": "% m/m",
       "source_url": "https://www.bea.gov/data/personal-consumption-expenditures-price-index",
       "source_date": "2026-12-23",
       "scheduled_at": "2026-12-23T13:30:00Z",
       "period": "November 2026",
       "sequence": 0,
-      "status": "scheduled",
-      "previous": null,
+      "status": "published",
+      "previous": 0.3,
       "revised": null,
       "consensus": null,
-      "actual": null,
+      "actual": 0.1,
       "surprise": null,
-      "report_url": null,
-      "release": null,
-      "release_retrieved_at": null
+      "report_url": "#research/pce-2026-12-23-b8f62f3e6f38",
+      "release": {
+        "published_date": "2026-12-23",
+        "period": "November 2026",
+        "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+        "metrics": [
+          {
+            "label": "PCE price index",
+            "units": "% m/m",
+            "actual": 0.1,
+            "previous": 0.3,
+            "revised": null
+          },
+          {
+            "label": "Core PCE price index",
+            "units": "% m/m",
+            "actual": 0.2,
+            "previous": 0.3,
+            "revised": null
+          },
+          {
+            "label": "PCE price index",
+            "units": "% y/y",
+            "actual": 3.8,
+            "previous": null,
+            "revised": null
+          },
+          {
+            "label": "Core PCE price index",
+            "units": "% y/y",
+            "actual": 3.4,
+            "previous": null,
+            "revised": null
+          },
+          {
+            "label": "Personal income",
+            "units": "% m/m",
+            "actual": 0.3,
+            "previous": 0.8,
+            "revised": null
+          },
+          {
+            "label": "Personal spending",
+            "units": "% m/m",
+            "actual": 0.4,
+            "previous": 0.2,
+            "revised": null
+          },
+          {
+            "label": "Real personal spending",
+            "units": "% m/m",
+            "actual": 0.3,
+            "previous": -0.1,
+            "revised": null
+          }
+        ]
+      },
+      "release_retrieved_at": "2026-12-23T14:03:40.947258Z"
     },
     {
       "id": "fomc:2027-01-26",

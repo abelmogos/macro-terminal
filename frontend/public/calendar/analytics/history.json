@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T06:15:01.814650+00:00",
+  "generated_at": "2026-12-23T14:03:41.102427+00:00",
   "series": [
     {
       "id": "cpi-core-cpi-annual-year-over-year-unadjusted",
@@ -3189,15 +3189,34 @@
           "forecast_as_of": null,
           "surprise": null,
           "surprise_z": null
+        },
+        {
+          "observation_date": "2026-07-01",
+          "period": "3rd Quarter 2026",
+          "published_date": "2026-12-23",
+          "event_id": "gdp:0a2682b1-41aa-4ec7-992e-07c8bfc1b92e",
+          "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+          "actual": 2.6,
+          "previous": null,
+          "revised": null,
+          "estimate": "Third Estimate",
+          "consensus": null,
+          "derived": null,
+          "revision": null,
+          "vintage_change": 0.1,
+          "forecast_source": null,
+          "forecast_as_of": null,
+          "surprise": null,
+          "surprise_z": null
         }
       ],
       "stats": {
         "scalar": {
-          "change": -0.8,
-          "average": 3.0625,
-          "stdev": 0.6479362843454815,
-          "percentile": 0.0,
-          "min": 2.5,
+          "change": -0.7,
+          "average": 3.075,
+          "stdev": 0.6363961030678928,
+          "percentile": 14.285714285714286,
+          "min": 2.6,
           "max": 4.4,
           "count": 8,
           "trend": "falling"
@@ -3513,6 +3532,25 @@
           "derived": "Estimate from four rounded quarterly growth rates using the vintages available at publication.",
           "revision": null,
           "vintage_change": 0.22154636664194,
+          "forecast_source": null,
+          "forecast_as_of": null,
+          "surprise": null,
+          "surprise_z": null
+        },
+        {
+          "observation_date": "2026-07-01",
+          "period": "3rd Quarter 2026",
+          "published_date": "2026-12-23",
+          "event_id": "gdp:0a2682b1-41aa-4ec7-992e-07c8bfc1b92e",
+          "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+          "actual": 2.3661295179114266,
+          "previous": null,
+          "revised": null,
+          "estimate": "Third Estimate",
+          "consensus": null,
+          "derived": "Estimate from four rounded quarterly growth rates using the vintages available at publication.",
+          "revision": null,
+          "vintage_change": 0.0,
           "forecast_source": null,
           "forecast_as_of": null,
           "surprise": null,
@@ -3940,13 +3978,32 @@
           "forecast_as_of": null,
           "surprise": null,
           "surprise_z": null
+        },
+        {
+          "observation_date": "2026-07-01",
+          "period": "3rd Quarter 2026",
+          "published_date": "2026-12-23",
+          "event_id": "gdp:0a2682b1-41aa-4ec7-992e-07c8bfc1b92e",
+          "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+          "actual": 2.8,
+          "previous": null,
+          "revised": null,
+          "estimate": "Third Estimate",
+          "consensus": null,
+          "derived": null,
+          "revision": null,
+          "vintage_change": 0.1,
+          "forecast_source": null,
+          "forecast_as_of": null,
+          "surprise": null,
+          "surprise_z": null
         }
       ],
       "stats": {
         "scalar": {
-          "change": -2.9,
-          "average": 3.325,
-          "stdev": 1.1221790027824055,
+          "change": -2.8,
+          "average": 3.3375,
+          "stdev": 1.114754937835474,
           "percentile": 28.571428571428573,
           "min": 2.0,
           "max": 5.6,
@@ -4363,13 +4420,32 @@
           "forecast_as_of": null,
           "surprise": null,
           "surprise_z": null
+        },
+        {
+          "observation_date": "2026-07-01",
+          "period": "3rd Quarter 2026",
+          "published_date": "2026-12-23",
+          "event_id": "gdp:0a2682b1-41aa-4ec7-992e-07c8bfc1b92e",
+          "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+          "actual": 6.3,
+          "previous": null,
+          "revised": null,
+          "estimate": "Third Estimate",
+          "consensus": null,
+          "derived": null,
+          "revision": null,
+          "vintage_change": 0.1,
+          "forecast_source": null,
+          "forecast_as_of": null,
+          "surprise": null,
+          "surprise_z": null
         }
       ],
       "stats": {
         "scalar": {
-          "change": -2.3,
-          "average": 5.875,
-          "stdev": 1.8522187467235844,
+          "change": -2.2,
+          "average": 5.8875,
+          "stdev": 1.8550606459089147,
           "percentile": 71.42857142857143,
           "min": 3.2,
           "max": 8.5,
@@ -4786,14 +4862,33 @@
           "forecast_as_of": null,
           "surprise": null,
           "surprise_z": null
+        },
+        {
+          "observation_date": "2026-07-01",
+          "period": "3rd Quarter 2026",
+          "published_date": "2026-12-23",
+          "event_id": "gdp:0a2682b1-41aa-4ec7-992e-07c8bfc1b92e",
+          "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+          "actual": 2.2,
+          "previous": null,
+          "revised": null,
+          "estimate": "Third Estimate",
+          "consensus": null,
+          "derived": null,
+          "revision": null,
+          "vintage_change": 0.1,
+          "forecast_source": null,
+          "forecast_as_of": null,
+          "surprise": null,
+          "surprise_z": null
         }
       ],
       "stats": {
         "scalar": {
-          "change": -2.9,
-          "average": 3.2,
-          "stdev": 1.1186726828829652,
-          "percentile": 7.142857142857143,
+          "change": -2.8,
+          "average": 3.2125,
+          "stdev": 1.1051018052650172,
+          "percentile": 14.285714285714286,
           "min": 2.1,
           "max": 5.0,
           "count": 8,
@@ -5224,6 +5319,25 @@
           "derived": "100 × ((1 + annualized rate / 100)^(1/4) − 1)",
           "revision": null,
           "vintage_change": 0.218715431718357,
+          "forecast_source": null,
+          "forecast_as_of": null,
+          "surprise": null,
+          "surprise_z": null
+        },
+        {
+          "observation_date": "2026-07-01",
+          "period": "3rd Quarter 2026",
+          "published_date": "2026-12-23",
+          "event_id": "gdp:0a2682b1-41aa-4ec7-992e-07c8bfc1b92e",
+          "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+          "actual": 1.0580879759231778,
+          "previous": 0.5455198647860658,
+          "revised": null,
+          "estimate": "Third Estimate",
+          "consensus": null,
+          "derived": "100 × ((1 + annualized rate / 100)^(1/4) − 1)",
+          "revision": null,
+          "vintage_change": 0.0,
           "forecast_source": null,
           "forecast_as_of": null,
           "surprise": null,
@@ -5670,6 +5784,25 @@
           "forecast_as_of": null,
           "surprise": null,
           "surprise_z": null
+        },
+        {
+          "observation_date": "2026-07-01",
+          "period": "3rd Quarter 2026",
+          "published_date": "2026-12-23",
+          "event_id": "gdp:0a2682b1-41aa-4ec7-992e-07c8bfc1b92e",
+          "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+          "actual": 4.3,
+          "previous": 2.2,
+          "revised": null,
+          "estimate": "Third Estimate",
+          "consensus": null,
+          "derived": null,
+          "revision": null,
+          "vintage_change": 0.0,
+          "forecast_source": null,
+          "forecast_as_of": null,
+          "surprise": null,
+          "surprise_z": null
         }
       ],
       "stats": {
@@ -6055,16 +6188,35 @@
           "forecast_as_of": null,
           "surprise": null,
           "surprise_z": null
+        },
+        {
+          "observation_date": "2026-07-01",
+          "period": "3rd Quarter 2026",
+          "published_date": "2026-12-23",
+          "event_id": "gdp:0a2682b1-41aa-4ec7-992e-07c8bfc1b92e",
+          "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+          "actual": 5.5,
+          "previous": null,
+          "revised": null,
+          "estimate": "Third Estimate",
+          "consensus": null,
+          "derived": null,
+          "revision": null,
+          "vintage_change": -0.3,
+          "forecast_source": null,
+          "forecast_as_of": null,
+          "surprise": null,
+          "surprise_z": null
         }
       ],
       "stats": {
         "scalar": {
-          "change": 1.2,
-          "average": 3.0857142857142854,
-          "stdev": 1.5657038581508864,
+          "change": 0.9,
+          "average": 3.0428571428571427,
+          "stdev": 1.4808298831591502,
           "percentile": 100.0,
           "min": 1.7,
-          "max": 5.8,
+          "max": 5.5,
           "count": 7,
           "trend": "rising"
         },
@@ -6326,16 +6478,35 @@
           "forecast_as_of": null,
           "surprise": null,
           "surprise_z": null
+        },
+        {
+          "observation_date": "2026-07-01",
+          "period": "3rd Quarter 2026",
+          "published_date": "2026-12-23",
+          "event_id": "gdp:0a2682b1-41aa-4ec7-992e-07c8bfc1b92e",
+          "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+          "actual": 4.6,
+          "previous": null,
+          "revised": null,
+          "estimate": "Third Estimate",
+          "consensus": null,
+          "derived": null,
+          "revision": null,
+          "vintage_change": 0.2,
+          "forecast_source": null,
+          "forecast_as_of": null,
+          "surprise": null,
+          "surprise_z": null
         }
       ],
       "stats": {
         "scalar": {
-          "change": 1.8,
-          "average": 2.7125,
-          "stdev": 1.5094346150605058,
-          "percentile": 85.71428571428571,
+          "change": 2.0,
+          "average": 2.7375,
+          "stdev": 1.5426669856360538,
+          "percentile": 100.0,
           "min": 0.2,
-          "max": 4.5,
+          "max": 4.6,
           "count": 8,
           "trend": "rising"
         },
@@ -13208,18 +13379,37 @@
           "forecast_as_of": null,
           "surprise": null,
           "surprise_z": null
+        },
+        {
+          "observation_date": "2026-11-01",
+          "period": "November 2026",
+          "published_date": "2026-12-23",
+          "event_id": "pce:715d281b-925d-40f9-8400-6a9096a861ec",
+          "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+          "actual": 0.2,
+          "previous": 0.3,
+          "revised": null,
+          "estimate": null,
+          "consensus": null,
+          "derived": null,
+          "revision": null,
+          "vintage_change": null,
+          "forecast_source": null,
+          "forecast_as_of": null,
+          "surprise": null,
+          "surprise_z": null
         }
       ],
       "stats": {
         "scalar": {
-          "change": 0.0,
+          "change": -0.1,
           "average": 0.275,
           "stdev": 0.09653072991634228,
-          "percentile": 66.66666666666667,
+          "percentile": 31.818181818181817,
           "min": 0.1,
           "max": 0.4,
           "count": 12,
-          "trend": "flat"
+          "trend": "falling"
         },
         "lower": null,
         "upper": null
@@ -13631,15 +13821,34 @@
           "forecast_as_of": null,
           "surprise": null,
           "surprise_z": null
+        },
+        {
+          "observation_date": "2026-11-01",
+          "period": "November 2026",
+          "published_date": "2026-12-23",
+          "event_id": "pce:715d281b-925d-40f9-8400-6a9096a861ec",
+          "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+          "actual": 3.4,
+          "previous": null,
+          "revised": null,
+          "estimate": null,
+          "consensus": null,
+          "derived": null,
+          "revision": null,
+          "vintage_change": null,
+          "forecast_source": null,
+          "forecast_as_of": null,
+          "surprise": null,
+          "surprise_z": null
         }
       ],
       "stats": {
         "scalar": {
-          "change": 0.2,
-          "average": 3.15,
-          "stdev": 0.1783765170031689,
-          "percentile": 87.5,
-          "min": 2.8,
+          "change": 0.1,
+          "average": 3.2,
+          "stdev": 0.15374122295716142,
+          "percentile": 97.61904761904762,
+          "min": 3.0,
           "max": 3.4,
           "count": 12,
           "trend": "rising"
@@ -14073,14 +14282,33 @@
           "forecast_as_of": null,
           "surprise": null,
           "surprise_z": null
+        },
+        {
+          "observation_date": "2026-11-01",
+          "period": "November 2026",
+          "published_date": "2026-12-23",
+          "event_id": "pce:715d281b-925d-40f9-8400-6a9096a861ec",
+          "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+          "actual": 0.1,
+          "previous": 0.3,
+          "revised": null,
+          "estimate": null,
+          "consensus": null,
+          "derived": null,
+          "revision": null,
+          "vintage_change": null,
+          "forecast_source": null,
+          "forecast_as_of": null,
+          "surprise": null,
+          "surprise_z": null
         }
       ],
       "stats": {
         "scalar": {
           "change": -0.2,
-          "average": 0.3333333333333333,
-          "stdev": 0.19227505550564006,
-          "percentile": 52.38095238095238,
+          "average": 0.325,
+          "stdev": 0.20056737702645644,
+          "percentile": 13.636363636363637,
           "min": -0.1,
           "max": 0.7,
           "count": 12,
@@ -14496,18 +14724,37 @@
           "forecast_as_of": null,
           "surprise": null,
           "surprise_z": null
+        },
+        {
+          "observation_date": "2026-11-01",
+          "period": "November 2026",
+          "published_date": "2026-12-23",
+          "event_id": "pce:715d281b-925d-40f9-8400-6a9096a861ec",
+          "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+          "actual": 3.8,
+          "previous": null,
+          "revised": null,
+          "estimate": null,
+          "consensus": null,
+          "derived": null,
+          "revision": null,
+          "vintage_change": null,
+          "forecast_source": null,
+          "forecast_as_of": null,
+          "surprise": null,
+          "surprise_z": null
         }
       ],
       "stats": {
         "scalar": {
-          "change": 0.2,
-          "average": 3.408333333333333,
-          "stdev": 0.4640892025018336,
-          "percentile": 92.5,
+          "change": 0.0,
+          "average": 3.4916666666666667,
+          "stdev": 0.43371195580253563,
+          "percentile": 90.47619047619048,
           "min": 2.8,
           "max": 4.1,
           "count": 12,
-          "trend": "rising"
+          "trend": "flat"
         },
         "lower": null,
         "upper": null
@@ -14900,18 +15147,37 @@
           "forecast_as_of": null,
           "surprise": null,
           "surprise_z": null
+        },
+        {
+          "observation_date": "2026-11-01",
+          "period": "November 2026",
+          "published_date": "2026-12-23",
+          "event_id": "pce:715d281b-925d-40f9-8400-6a9096a861ec",
+          "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+          "actual": 0.3,
+          "previous": 0.8,
+          "revised": null,
+          "estimate": null,
+          "consensus": null,
+          "derived": null,
+          "revision": null,
+          "vintage_change": null,
+          "forecast_source": null,
+          "forecast_as_of": null,
+          "surprise": null,
+          "surprise_z": null
         }
       ],
       "stats": {
         "scalar": {
-          "change": 0.5,
+          "change": -0.4,
           "average": 0.325,
           "stdev": 0.2527125567985025,
-          "percentile": 86.84210526315789,
+          "percentile": 37.5,
           "min": -0.1,
           "max": 0.7,
           "count": 12,
-          "trend": "rising"
+          "trend": "falling"
         },
         "lower": null,
         "upper": null
@@ -15304,18 +15570,37 @@
           "forecast_as_of": null,
           "surprise": null,
           "surprise_z": null
+        },
+        {
+          "observation_date": "2026-11-01",
+          "period": "November 2026",
+          "published_date": "2026-12-23",
+          "event_id": "pce:715d281b-925d-40f9-8400-6a9096a861ec",
+          "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+          "actual": 0.4,
+          "previous": 0.2,
+          "revised": null,
+          "estimate": null,
+          "consensus": null,
+          "derived": null,
+          "revision": null,
+          "vintage_change": null,
+          "forecast_source": null,
+          "forecast_as_of": null,
+          "surprise": null,
+          "surprise_z": null
         }
       ],
       "stats": {
         "scalar": {
-          "change": -0.2,
-          "average": 0.5083333333333333,
-          "stdev": 0.22343733444579583,
-          "percentile": 23.68421052631579,
+          "change": 0.1,
+          "average": 0.5,
+          "stdev": 0.2256304299271065,
+          "percentile": 42.5,
           "min": 0.2,
           "max": 0.9,
           "count": 12,
-          "trend": "falling"
+          "trend": "rising"
         },
         "lower": null,
         "upper": null
@@ -15708,18 +15993,37 @@
           "forecast_as_of": null,
           "surprise": null,
           "surprise_z": null
+        },
+        {
+          "observation_date": "2026-11-01",
+          "period": "November 2026",
+          "published_date": "2026-12-23",
+          "event_id": "pce:715d281b-925d-40f9-8400-6a9096a861ec",
+          "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+          "actual": 0.3,
+          "previous": -0.1,
+          "revised": null,
+          "estimate": null,
+          "consensus": null,
+          "derived": null,
+          "revision": null,
+          "vintage_change": null,
+          "forecast_source": null,
+          "forecast_as_of": null,
+          "surprise": null,
+          "surprise_z": null
         }
       ],
       "stats": {
         "scalar": {
-          "change": 0.0,
+          "change": 0.3,
           "average": 0.18333333333333335,
           "stdev": 0.18504708655481242,
-          "percentile": 13.157894736842104,
+          "percentile": 72.5,
           "min": 0.0,
           "max": 0.6,
           "count": 12,
-          "trend": "flat"
+          "trend": "rising"
         },
         "lower": null,
         "upper": null
@@ -20890,38 +21194,38 @@
     {
       "left": "pce-core-pce-price-index-m-m",
       "right": "pce-core-pce-price-index-y-y",
-      "value": 0.24770237294062275,
-      "count": 21
-    },
-    {
-      "left": "pce-core-pce-price-index-m-m",
-      "right": "pce-pce-price-index-m-m",
-      "value": 0.6430575703370459,
+      "value": 0.19704653260926633,
       "count": 22
     },
     {
       "left": "pce-core-pce-price-index-m-m",
+      "right": "pce-pce-price-index-m-m",
+      "value": 0.6459850800935025,
+      "count": 23
+    },
+    {
+      "left": "pce-core-pce-price-index-m-m",
       "right": "pce-pce-price-index-y-y",
-      "value": 0.09625579532540406,
-      "count": 21
+      "value": 0.06264925212633143,
+      "count": 22
     },
     {
       "left": "pce-core-pce-price-index-m-m",
       "right": "pce-personal-income-m-m",
-      "value": 0.02392174124802898,
-      "count": 20
+      "value": 0.027930709736765678,
+      "count": 21
     },
     {
       "left": "pce-core-pce-price-index-m-m",
       "right": "pce-personal-spending-m-m",
-      "value": 0.0399441173262706,
-      "count": 20
+      "value": 0.044421297547347895,
+      "count": 21
     },
     {
       "left": "pce-core-pce-price-index-m-m",
       "right": "pce-real-personal-spending-m-m",
-      "value": -0.4187070193135535,
-      "count": 20
+      "value": -0.42552676218461327,
+      "count": 21
     },
     {
       "left": "pce-core-pce-price-index-m-m",
@@ -20962,32 +21266,32 @@
     {
       "left": "pce-core-pce-price-index-y-y",
       "right": "pce-pce-price-index-m-m",
-      "value": 0.33253302498664816,
-      "count": 21
+      "value": 0.22817221356405504,
+      "count": 22
     },
     {
       "left": "pce-core-pce-price-index-y-y",
       "right": "pce-pce-price-index-y-y",
-      "value": 0.9397761458650694,
-      "count": 21
+      "value": 0.943740423840434,
+      "count": 22
     },
     {
       "left": "pce-core-pce-price-index-y-y",
       "right": "pce-personal-income-m-m",
-      "value": -0.006930911922209359,
-      "count": 19
+      "value": -0.020894807290470104,
+      "count": 20
     },
     {
       "left": "pce-core-pce-price-index-y-y",
       "right": "pce-personal-spending-m-m",
-      "value": 0.24310268632139492,
-      "count": 19
+      "value": 0.21429429946618747,
+      "count": 20
     },
     {
       "left": "pce-core-pce-price-index-y-y",
       "right": "pce-real-personal-spending-m-m",
-      "value": -0.027480786237120074,
-      "count": 19
+      "value": 0.015429065166556677,
+      "count": 20
     },
     {
       "left": "pce-core-pce-price-index-y-y",
@@ -21028,26 +21332,26 @@
     {
       "left": "pce-pce-price-index-m-m",
       "right": "pce-pce-price-index-y-y",
-      "value": 0.340867580188986,
-      "count": 21
+      "value": 0.254597168878165,
+      "count": 22
     },
     {
       "left": "pce-pce-price-index-m-m",
       "right": "pce-personal-income-m-m",
-      "value": 0.09145183443339282,
-      "count": 20
+      "value": 0.09821230184521561,
+      "count": 21
     },
     {
       "left": "pce-pce-price-index-m-m",
       "right": "pce-personal-spending-m-m",
-      "value": 0.4730526658800856,
-      "count": 20
+      "value": 0.4710744827997209,
+      "count": 21
     },
     {
       "left": "pce-pce-price-index-m-m",
       "right": "pce-real-personal-spending-m-m",
-      "value": -0.2322754514646243,
-      "count": 20
+      "value": -0.2508910829182787,
+      "count": 21
     },
     {
       "left": "pce-pce-price-index-m-m",
@@ -21088,20 +21392,20 @@
     {
       "left": "pce-pce-price-index-y-y",
       "right": "pce-personal-income-m-m",
-      "value": 0.03887590440302548,
-      "count": 19
+      "value": 0.02576350285689342,
+      "count": 20
     },
     {
       "left": "pce-pce-price-index-y-y",
       "right": "pce-personal-spending-m-m",
-      "value": 0.31062718616698254,
-      "count": 19
+      "value": 0.2869016030188587,
+      "count": 20
     },
     {
       "left": "pce-pce-price-index-y-y",
       "right": "pce-real-personal-spending-m-m",
-      "value": 0.04135001512954406,
-      "count": 19
+      "value": 0.07284475815252928,
+      "count": 20
     },
     {
       "left": "pce-pce-price-index-y-y",
@@ -21142,14 +21446,14 @@
     {
       "left": "pce-personal-income-m-m",
       "right": "pce-personal-spending-m-m",
-      "value": 0.26738993946361145,
-      "count": 20
+      "value": 0.2687885422994667,
+      "count": 21
     },
     {
       "left": "pce-personal-income-m-m",
       "right": "pce-real-personal-spending-m-m",
-      "value": 0.2626247895580056,
-      "count": 20
+      "value": 0.2558187181951845,
+      "count": 21
     },
     {
       "left": "pce-personal-income-m-m",
@@ -21190,8 +21494,8 @@
     {
       "left": "pce-personal-spending-m-m",
       "right": "pce-real-personal-spending-m-m",
-      "value": 0.7308773567194813,
-      "count": 20
+      "value": 0.7196337342156067,
+      "count": 21
     },
     {
       "left": "pce-personal-spending-m-m",
@@ -21358,67 +21662,67 @@
     {
       "left": "gdp-core-pce-prices-q-q-annualized",
       "right": "gdp-estimated-real-gdp-growth-y-y",
-      "value": 0.7528443836163798,
+      "value": 0.7710473795558141,
       "count": 6
     },
     {
       "left": "gdp-core-pce-prices-q-q-annualized",
       "right": "gdp-gross-domestic-purchases-prices-q-q-annualized",
-      "value": 0.4474720424419118,
+      "value": 0.4364697499381029,
       "count": 8
     },
     {
       "left": "gdp-core-pce-prices-q-q-annualized",
       "right": "gdp-nominal-gdp-growth-q-q-annualized",
-      "value": -0.021128844205673777,
+      "value": -0.02329416085011016,
       "count": 8
     },
     {
       "left": "gdp-core-pce-prices-q-q-annualized",
       "right": "gdp-pce-prices-q-q-annualized",
-      "value": 0.8258109721091608,
+      "value": 0.8191181253869342,
       "count": 8
     },
     {
       "left": "gdp-core-pce-prices-q-q-annualized",
       "right": "gdp-real-gdp-growth-q-q",
-      "value": -0.38286994963738885,
+      "value": -0.36569806409089967,
       "count": 8
     },
     {
       "left": "gdp-core-pce-prices-q-q-annualized",
       "right": "gdp-real-gdp-growth-q-q-annualized",
-      "value": -0.3842617390912053,
+      "value": -0.36701688567408264,
       "count": 8
     },
     {
       "left": "gdp-core-pce-prices-q-q-annualized",
       "right": "gdp-real-final-sales-to-private-domestic-purchasers-q-q-annualized",
-      "value": -0.4697483186330793,
+      "value": -0.43325403644197713,
       "count": 7
     },
     {
       "left": "gdp-core-pce-prices-q-q-annualized",
       "right": "gdp-real-gross-domestic-income-growth-q-q-annualized",
-      "value": -0.7794558511586409,
+      "value": -0.7657629885564289,
       "count": 8
     },
     {
       "left": "gdp-estimated-real-gdp-growth-y-y",
       "right": "gdp-gross-domestic-purchases-prices-q-q-annualized",
-      "value": 0.21018342829463896,
+      "value": 0.2136013338731804,
       "count": 6
     },
     {
       "left": "gdp-estimated-real-gdp-growth-y-y",
       "right": "gdp-nominal-gdp-growth-q-q-annualized",
-      "value": 0.4923014871413429,
+      "value": 0.4941527643638861,
       "count": 6
     },
     {
       "left": "gdp-estimated-real-gdp-growth-y-y",
       "right": "gdp-pce-prices-q-q-annualized",
-      "value": 0.522871116771956,
+      "value": 0.5315925309451984,
       "count": 6
     },
     {
@@ -21436,103 +21740,103 @@
     {
       "left": "gdp-estimated-real-gdp-growth-y-y",
       "right": "gdp-real-final-sales-to-private-domestic-purchasers-q-q-annualized",
-      "value": 0.04865824856995204,
+      "value": 0.04869520194069467,
       "count": 6
     },
     {
       "left": "gdp-estimated-real-gdp-growth-y-y",
       "right": "gdp-real-gross-domestic-income-growth-q-q-annualized",
-      "value": -0.5126935249087592,
+      "value": -0.4855035817870859,
       "count": 6
     },
     {
       "left": "gdp-gross-domestic-purchases-prices-q-q-annualized",
       "right": "gdp-nominal-gdp-growth-q-q-annualized",
-      "value": 0.42234701920921935,
+      "value": 0.4230404500623676,
       "count": 8
     },
     {
       "left": "gdp-gross-domestic-purchases-prices-q-q-annualized",
       "right": "gdp-pce-prices-q-q-annualized",
-      "value": 0.8443853580520984,
+      "value": 0.8414581166520245,
       "count": 8
     },
     {
       "left": "gdp-gross-domestic-purchases-prices-q-q-annualized",
       "right": "gdp-real-gdp-growth-q-q",
-      "value": -0.3137024582794293,
+      "value": -0.3020249480011004,
       "count": 8
     },
     {
       "left": "gdp-gross-domestic-purchases-prices-q-q-annualized",
       "right": "gdp-real-gdp-growth-q-q-annualized",
-      "value": -0.3150978359390945,
+      "value": -0.3033735543077291,
       "count": 8
     },
     {
       "left": "gdp-gross-domestic-purchases-prices-q-q-annualized",
       "right": "gdp-real-final-sales-to-private-domestic-purchasers-q-q-annualized",
-      "value": 0.09880014013602255,
+      "value": 0.15492715771831603,
       "count": 7
     },
     {
       "left": "gdp-gross-domestic-purchases-prices-q-q-annualized",
       "right": "gdp-real-gross-domestic-income-growth-q-q-annualized",
-      "value": -0.45816852551746645,
+      "value": -0.44619606566955416,
       "count": 8
     },
     {
       "left": "gdp-nominal-gdp-growth-q-q-annualized",
       "right": "gdp-pce-prices-q-q-annualized",
-      "value": 0.21924705647655704,
+      "value": 0.21680858201058914,
       "count": 8
     },
     {
       "left": "gdp-nominal-gdp-growth-q-q-annualized",
       "right": "gdp-real-gdp-growth-q-q",
-      "value": 0.7052206958099361,
+      "value": 0.7124130986983239,
       "count": 8
     },
     {
       "left": "gdp-nominal-gdp-growth-q-q-annualized",
       "right": "gdp-real-gdp-growth-q-q-annualized",
-      "value": 0.7040683768448688,
+      "value": 0.7112962355797224,
       "count": 8
     },
     {
       "left": "gdp-nominal-gdp-growth-q-q-annualized",
       "right": "gdp-real-final-sales-to-private-domestic-purchasers-q-q-annualized",
-      "value": 0.5370960647096175,
+      "value": 0.5785772584658064,
       "count": 7
     },
     {
       "left": "gdp-nominal-gdp-growth-q-q-annualized",
       "right": "gdp-real-gross-domestic-income-growth-q-q-annualized",
-      "value": 0.24181653949642537,
+      "value": 0.2487871305581335,
       "count": 8
     },
     {
       "left": "gdp-pce-prices-q-q-annualized",
       "right": "gdp-real-gdp-growth-q-q",
-      "value": -0.4393012871035455,
+      "value": -0.4308090327073721,
       "count": 8
     },
     {
       "left": "gdp-pce-prices-q-q-annualized",
       "right": "gdp-real-gdp-growth-q-q-annualized",
-      "value": -0.44150469787325425,
+      "value": -0.43298294777535945,
       "count": 8
     },
     {
       "left": "gdp-pce-prices-q-q-annualized",
       "right": "gdp-real-final-sales-to-private-domestic-purchasers-q-q-annualized",
-      "value": -0.19587718032880636,
+      "value": -0.14995683603784268,
       "count": 7
     },
     {
       "left": "gdp-pce-prices-q-q-annualized",
       "right": "gdp-real-gross-domestic-income-growth-q-q-annualized",
-      "value": -0.6683619431446417,
+      "value": -0.6648229415857789,
       "count": 8
     },
     {
@@ -21544,31 +21848,31 @@
     {
       "left": "gdp-real-gdp-growth-q-q",
       "right": "gdp-real-final-sales-to-private-domestic-purchasers-q-q-annualized",
-      "value": 0.5884324796760124,
+      "value": 0.5885518192399226,
       "count": 7
     },
     {
       "left": "gdp-real-gdp-growth-q-q",
       "right": "gdp-real-gross-domestic-income-growth-q-q-annualized",
-      "value": 0.6504369333563687,
+      "value": 0.6563211962702314,
       "count": 8
     },
     {
       "left": "gdp-real-gdp-growth-q-q-annualized",
       "right": "gdp-real-final-sales-to-private-domestic-purchasers-q-q-annualized",
-      "value": 0.5885733345773289,
+      "value": 0.5885893168406277,
       "count": 7
     },
     {
       "left": "gdp-real-gdp-growth-q-q-annualized",
       "right": "gdp-real-gross-domestic-income-growth-q-q-annualized",
-      "value": 0.6490433410992107,
+      "value": 0.6550386508677422,
       "count": 8
     },
     {
       "left": "gdp-real-final-sales-to-private-domestic-purchasers-q-q-annualized",
       "right": "gdp-real-gross-domestic-income-growth-q-q-annualized",
-      "value": 0.7053142905099942,
+      "value": 0.7153281022387817,
       "count": 7
     }
   ]
